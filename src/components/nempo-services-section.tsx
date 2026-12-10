@@ -113,8 +113,14 @@ export function NempoServicesSection() {
               <h3 className="text-xl font-extrabold leading-tight text-foreground"><Link to={offer.preview} className="transition-colors hover:text-primary">{offer.title}</Link></h3>
               <p className="mt-1 min-h-4 text-xs font-semibold text-primary">{offer.label}</p>
               <div className="my-3 grid grid-cols-[96px_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[104px_minmax(0,1fr)] sm:gap-4">
-                <Link to={offer.preview} aria-label={`Lihat preview ${offer.title}`} className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                  <img src={OFFER_CARD_SHOTS[offer.id]} alt={`Tampilan ${offer.title} di HP`} loading="lazy" decoding="async" className="aspect-[320/496] w-full rounded-lg object-contain shadow-sm" />
+                <Link to={offer.preview} aria-label={`Lihat preview ${offer.title}`} className="block rounded-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span className="relative block rounded-[16px] border border-foreground/75 bg-foreground p-[3px] shadow-sm">
+                    <span className="block aspect-[9/16] overflow-hidden rounded-[13px]">
+                      <img src={OFFER_CARD_SHOTS[offer.id]} alt={`Tampilan ${offer.title} di HP`} loading="lazy" decoding="async" className="h-[109%] w-full object-cover object-top" />
+                    </span>
+                    <span aria-hidden="true" className="absolute left-1/2 top-[7px] h-[3px] w-6 -translate-x-1/2 rounded-full bg-background/75" />
+                    <span aria-hidden="true" className="absolute bottom-[4px] left-1/2 h-[2px] w-7 -translate-x-1/2 rounded-full bg-background/55" />
+                  </span>
                 </Link>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-muted-foreground">{offer.id === "menu-pdf" ? "Paket 3 lembar" : "Paket usaha"}</p>
