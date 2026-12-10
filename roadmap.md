@@ -136,3 +136,4 @@
 - [x] Paket digital: satu kartu penuh per slide di HP, dua di tablet, tiga di layar lebar (pilihan pemilik).
 - [x] Menu PDF: Rp250.000 untuk 3 lembar, lembar tambahan Rp100.000 (pilihan pemilik).
 - [x] Tanam media layanan digital beranda + halaman preview ke dalam repo (berkas asli di samping pointer, kode memakai berkas asli) supaya tidak hilang saat di-remix.
+- [ ] Pengguna melaporkan halaman preview masih 404; tidak bisa direproduksi (tombol Lihat Preview, gambar kartu, dan alamat langsung /preview/* terbuka normal). Menunggu keterangan pengguna: tombol/alamat mana.
