@@ -2996,7 +2996,8 @@ html, body, #root {
 .nempo-offer-frame[data-offer="menu-digital"] { --offer-light: oklch(0.76 0.15 175); --color-primary: oklch(0.47 0.11 175); }
 .nempo-offer-frame[data-offer="menu-pdf"] { --offer-light: oklch(0.8 0.15 80); --color-primary: oklch(0.48 0.1 80); }
 .nempo-offer-featured .nempo-offer-ring::before { animation-delay: -2s; }
-.nempo-offer-preview { height: 148px; }
+.nempo-offer-preview { height: 118px; }
+@media (min-width: 640px) { .nempo-offer-preview { height: 148px; } }
 .nempo-offer-preview-menu { background: var(--offer-menu-ink); color: var(--offer-menu-paper); }
 .nempo-offer-preview-pdf { background: var(--offer-pdf-surface); }
 @media (prefers-reduced-motion: no-preference) { .nempo-offer-ring::before { animation: nempoOfferTurn 7s linear infinite; } }
