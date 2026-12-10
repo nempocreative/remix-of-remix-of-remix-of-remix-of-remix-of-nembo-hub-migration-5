@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Eye, MessageCircle, Rocket } from "lucide-react";
+import { Check, Eye, MessageCircle, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DeerMascot } from "@/components/deer-mascot";
 import { Link } from "@tanstack/react-router";
@@ -108,27 +108,28 @@ export function NempoServicesSection() {
           const quote = digitalOfferQuote(offer.id, period);
           if (!quote) return null;
           return (
-            <article key={offer.id} data-offer={offer.id} className={`nempo-offer-frame flex min-w-0 shrink-0 basis-full flex-col rounded-lg bg-card p-4 text-card-foreground sm:basis-[calc((100%-1rem)/2)] sm:p-5 lg:basis-[calc((100%-2rem)/3)] ${index % 2 === 0 ? "snap-start" : "max-sm:snap-start"}`}>
+            <article key={offer.id} data-offer={offer.id} className={`nempo-offer-frame flex min-w-0 shrink-0 basis-full flex-col rounded-lg bg-card p-3 text-card-foreground sm:basis-[calc((100%-1rem)/2)] sm:p-4 lg:basis-[calc((100%-2rem)/3)] ${index % 2 === 0 ? "snap-start" : "max-sm:snap-start"}`}>
               <span aria-hidden="true" className="nempo-offer-ring" />
               <h3 className="text-xl font-extrabold leading-tight text-foreground"><Link to={offer.preview} className="transition-colors hover:text-primary">{offer.title}</Link></h3>
               <p className="mt-1 min-h-4 text-xs font-semibold text-primary">{offer.label}</p>
-              <div className="mt-3 flex items-center gap-3">
-                <Link to={offer.preview} aria-label={`Lihat preview ${offer.title}`} className="shrink-0 rounded-xl border border-border bg-muted/40 p-1 shadow-sm">
-                  <img src={OFFER_CARD_SHOTS[offer.id]} alt={`Tampilan ${offer.title} di HP`} loading="lazy" decoding="async" className="h-[112px] w-[72px] rounded-lg object-cover object-top" />
+              <div className="my-3 grid grid-cols-[96px_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[104px_minmax(0,1fr)] sm:gap-4">
+                <Link to={offer.preview} aria-label={`Lihat preview ${offer.title}`} className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <img src={OFFER_CARD_SHOTS[offer.id]} alt={`Tampilan ${offer.title} di HP`} loading="lazy" decoding="async" className="aspect-[320/496] w-full rounded-lg object-contain shadow-sm" />
                 </Link>
-                <p className="flex-1 text-xs leading-relaxed text-muted-foreground">{offer.description}</p>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-muted-foreground">{offer.id === "menu-pdf" ? "Paket 3 lembar" : "Paket usaha"}</p>
+                  <p className="mt-1 break-words text-2xl font-extrabold leading-tight text-primary">{quote.price === null ? "Konsultasi harga" : `Rp${quote.price.toLocaleString("id-ID")}`}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{quote.billing}</p>
+                  <p className="mt-2 border-t border-border pt-2 text-xs font-semibold leading-relaxed text-foreground">{quote.saving > 0 ? `Hemat Rp${quote.saving.toLocaleString("id-ID")} setahun` : "annualPrice" in offer ? `Atau Rp${offer.annualPrice.toLocaleString("id-ID")}/tahun` : `Tambah lembar Rp${offer.extraSheetPrice.toLocaleString("id-ID")}/lembar`}</p>
+                </div>
               </div>
-              <div className="my-2.5 border-y border-border py-2">
-                <p className="text-2xl font-extrabold leading-tight text-foreground">{quote.price === null ? "Konsultasi harga" : `Rp${quote.price.toLocaleString("id-ID")}`}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{quote.billing}</p>
-                <p className="mt-1 min-h-4 text-xs font-semibold text-primary">{quote.saving > 0 ? `Hemat Rp${quote.saving.toLocaleString("id-ID")} · dibayar setahun` : "annualPrice" in offer ? `Atau Rp${offer.annualPrice.toLocaleString("id-ID")}/tahun` : `Tambah lembar Rp${offer.extraSheetPrice.toLocaleString("id-ID")}/lembar`}</p>
-              </div>
-              <p className="mb-1 text-xs font-bold text-foreground">Dapat apa saja?</p>
-              <ul className="mb-2.5 flex-1 space-y-0.5">
-                {offer.items.map((item) => <li key={item} className="flex items-start gap-2 text-xs"><Check aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" /><span>{item}</span></li>)}
+              <ul className="mb-3 flex-1 space-y-1 border-t border-border pt-3">
+                {offer.items.slice(0, 3).map((item) => <li key={item} className="flex items-start gap-2 text-xs leading-relaxed"><Check aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" /><span>{item}</span></li>)}
               </ul>
-              <Button asChild className="w-full"><a href={digitalOfferOrderUrl(NEMPO_CONSULT_URL, offer.id, period)} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />Pesan {offer.title}<ArrowUpRight aria-hidden="true" /></a></Button>
-              <Button asChild size="sm" variant="ghost" className="mt-1 w-full text-primary"><Link to={offer.preview} aria-label={`Buka preview ${offer.title}`}><Eye aria-hidden="true" />Lihat Preview</Link></Button>
+              <div className="grid grid-cols-2 gap-2">
+                <Button asChild className="min-h-10 w-full px-2"><a aria-label={`Pesan ${offer.title}`} href={digitalOfferOrderUrl(NEMPO_CONSULT_URL, offer.id, period)} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />Pesan</a></Button>
+                <Button asChild variant="outline" className="min-h-10 w-full px-2 text-primary"><Link to={offer.preview} aria-label={`Buka preview ${offer.title}`}><Eye aria-hidden="true" />Preview</Link></Button>
+              </div>
             </article>
           );
         })}

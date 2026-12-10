@@ -11,6 +11,7 @@
 - [ ] Akun admin dan tim belum dibuat di proyek ini; alur masuk admin/tim belum diuji.
 
 ## Current requests
+- [x] Ubah kartu Paket Digital Usahamu menjadi etalase mini: gambar contoh utuh, harga di samping, tiga manfaat utama, dan tombol Pesan/Preview sejajar; tetap ringkas di HP.
 - [x] Berikan ide tampilan paket digital yang lebih kreatif: etalase mini (rekomendasi), tiket paket, atau katalog geser; belum mengubah desain.
 - [x] Mulai paket digital dari Link Bio setiap refresh; pergeseran otomatis hanya berjalan ketika kartu terlihat.
 - [x] Keluarkan muatan admin CMS dari situs publik dan putuskan jalur login tim ke admin; rute admin/CMS dihapus, alamatnya 404, impor admin dari login tim dan pemindaian gaya admin dihentikan. Pratinjau yang sedang berjalan masih menyimpan tautan CSS lama pada manifest sementara; tidak ada impor CSS admin pada kode terbaru.
