@@ -128,4 +128,6 @@
 - [x] Admin CMS disembunyikan: tautan "Nempo Admin" dihapus dari halaman login tim; admin hanya dibuka lewat alamat `/admin` (dan `/cms` lama), keduanya tidak diindeks mesin pencari.
 - [x] 40 media contoh (Link Bio, Menu Digital, Menu PDF) diunggah ulang dari repo `nasution-migration-4`; PDF contoh Dapur Ambu memakai berkas `contoh-buku-menu-sunda.pdf` (isi sama, ukuran berkas berbeda).
 - [x] Sisa teknis GGS: gaya tak terpakai dihapus; tiga tabel GGS kosong ditandai DEPRECATED (penghapusan tabel diblokir izin proyek). Mitra/portofolio GGS Beauty tetap tampil atas pilihan pemilik.
-- [ ] "Paket digital usahamu" di beranda: jadikan carousel otomatis satu baris seperti bagian lain, rapi/presisi di semua ukuran layar.
+- [x] "Paket digital usahamu" di beranda: dijadikan carousel otomatis satu baris seperti bagian lain, rapi/presisi di semua ukuran layar.
+- [x] Tombol "Login" dihapus dari menu atas web (halaman /team tetap bisa dibuka lewat alamat langsung).
+- [ ] Catatan arsip media di database (`media_archive`) masih memuat alamat lama untuk 19 berkas; berkas data awal dan `src/data/media-archive.json` sudah benar. Tidak memengaruhi tampilan situs.

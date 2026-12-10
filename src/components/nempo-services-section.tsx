@@ -1,10 +1,10 @@
-import { ArrowUpRight, Check, Eye, FileText, MessageCircle, Rocket } from "lucide-react";
+import { ArrowUpRight, Check, Eye, FileText, MessageCircle, Pause, Play, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DeerMascot } from "@/components/deer-mascot";
 import { Link } from "@tanstack/react-router";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { HOME_DIGITAL_OFFERS, digitalOfferOrderUrl, digitalOfferQuote, type DigitalBilling } from "@/data/home-digital-offers";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import bioCover from "@/assets/digital-preview/linkbio-cup-poster.webp.asset.json";
 import bioLogo from "@/assets/digital-preview/linkbio-logo-kopi-karsa.webp.asset.json";
 import menuFood from "@/assets/digital-preview/bukumenu-float-promo-salmon.webp.asset.json";
@@ -13,6 +13,54 @@ import pdfCover from "@/assets/digital-preview/menu-pdf-cover.webp.asset.json";
 
 export function NempoServicesSection() {
   const [period, setPeriod] = useState<DigitalBilling>("monthly");
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [scrollable, setScrollable] = useState(false);
+
+  const slideLeft = (index: number) => {
+    const track = trackRef.current;
+    const first = track?.children[0] as HTMLElement | undefined;
+    const slide = track?.children[index] as HTMLElement | undefined;
+    return first && slide ? slide.offsetLeft - first.offsetLeft : 0;
+  };
+  const goTo = (index: number) => trackRef.current?.scrollTo({ left: slideLeft(index), behavior: "smooth" });
+
+  // Decided after mount: the server cannot read the visitor's motion setting.
+  useEffect(() => {
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const measure = () => {
+      setScrollable(track.scrollWidth - track.clientWidth > 4);
+      let nearest = 0;
+      for (let i = 1; i < track.children.length; i++) {
+        if (Math.abs(slideLeft(i) - track.scrollLeft) < Math.abs(slideLeft(nearest) - track.scrollLeft)) nearest = i;
+      }
+      // The last cards share one view on wide screens, so the end of the row counts as the last card.
+      if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 4 && track.scrollLeft > 4) nearest = Math.max(nearest, track.children.length - 1);
+      setActive(nearest);
+    };
+    measure();
+    track.addEventListener("scroll", measure, { passive: true });
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    return () => { track.removeEventListener("scroll", measure); observer.disconnect(); };
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !scrollable) return;
+    const id = window.setInterval(() => {
+      const track = trackRef.current;
+      if (!track) return;
+      const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+      goTo(atEnd ? 0 : Math.min(active + 1, track.children.length - 1));
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [playing, scrollable, active]);
   return (
     <section id="layanan-nempo" data-no-deer aria-labelledby="layanan-nempo-title" className="home-section-service-directory border-y border-border py-7 sm:py-9">
       <div className="mb-5 flex items-center gap-3">
@@ -30,12 +78,20 @@ export function NempoServicesSection() {
         </div>
         <p className="text-xs font-semibold text-primary">Tahunan hemat 2 bulan · Menu PDF sekali buat</p>
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div
+        ref={trackRef}
+        role="group"
+        aria-label="Pilihan paket digital"
+        onPointerDown={() => setPlaying(false)}
+        onWheel={(event) => { if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) setPlaying(false); }}
+        onFocusCapture={() => setPlaying(false)}
+        className="-mx-1 flex snap-x snap-mandatory scroll-px-1 items-stretch gap-4 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
         {HOME_DIGITAL_OFFERS.map((offer) => {
           const quote = digitalOfferQuote(offer.id, period);
           if (!quote) return null;
           return (
-            <article key={offer.id} data-offer={offer.id} className="nempo-offer-frame flex min-w-0 flex-col rounded-lg bg-card p-5 text-card-foreground sm:p-6">
+            <article key={offer.id} data-offer={offer.id} className="nempo-offer-frame flex min-w-0 shrink-0 basis-[84%] snap-start flex-col rounded-lg bg-card p-5 text-card-foreground min-[520px]:basis-[calc((100%-1rem)/2)] sm:p-6 lg:basis-[calc((100%-2rem)/3)]">
               <span aria-hidden="true" className="nempo-offer-ring" />
               <h3 className="text-2xl font-extrabold leading-tight text-foreground"><Link to={offer.preview} className="transition-colors hover:text-primary">{offer.title}</Link></h3>
               <p className="mt-2 min-h-8 text-xs font-semibold text-primary">{offer.label}</p>
@@ -67,6 +123,21 @@ export function NempoServicesSection() {
           );
         })}
       </div>
+      {scrollable && (
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <div className="flex items-center gap-1">
+            {HOME_DIGITAL_OFFERS.map((offer, index) => (
+              <button key={offer.id} type="button" aria-label={`Tampilkan ${offer.title}`} aria-current={active === index ? "true" : undefined} onClick={() => { setPlaying(false); goTo(index); }} className="grid h-8 w-8 place-items-center">
+                <span className={`block h-2 rounded-full transition-all ${active === index ? "w-6 bg-primary" : "w-2 bg-border"}`} />
+              </button>
+            ))}
+          </div>
+          <Button type="button" size="sm" variant="ghost" onClick={() => setPlaying((value) => !value)}>
+            {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+            {playing ? "Jeda" : "Putar"}
+          </Button>
+        </div>
+      )}
     </section>
   );
 }
