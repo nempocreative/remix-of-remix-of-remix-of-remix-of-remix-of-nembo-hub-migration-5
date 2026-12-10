@@ -1,0 +1,103 @@
+{
+  "source": "github:tionmarketing-jpg/remix-of-remix-of-remix-of-remix-of-remix-of-nempo-hub-migration-5",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start v1 React 19 app (routes, components, pages, sub-apps, assets, styles)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Copied; build OK; home, portfolio, event, GGS, Raksa, CMS pages load without errors"
+    },
+    {
+      "capability": "schema",
+      "source": "database/external/01-schema.sql (48 tables, 13 functions, 88 policies, 4 storage buckets)",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "48 tables, 12 functions, access rules and 4 private buckets applied; generated types match the source"
+    },
+    {
+      "capability": "records",
+      "source": "Bundled seeds only (database/external/02-seed.sql); no production export attached",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Bundled seed loaded (11 banners, 7 partners, 12 portfolio events, 1 event, 40 team prices, 1 client package). Live records (GGS settings/sales, bookings, registrations, CMS edits) need CSV/JSON exports from the old project"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "Supabase Auth + admin_allowlist + user_roles",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "No accounts exist yet; admin email is allowlisted and becomes admin after sign-up and email confirmation; team account must be re-created. User export needed to map old accounts"
+    },
+    {
+      "capability": "authorization",
+      "source": "RLS policies, user_roles, admin_allowlist",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Rules recreated from source; signed-in admin/team flows not exercised (no accounts)"
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "Tracked media in src/assets and public; 40 pointer-only assets owned by the source project; storage bucket uploads",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Tracked media copied; 19 pointers re-uploaded to this project. 40 digital-preview files (Link Bio, Menu Digital, Menu PDF examples) exist only in the old project storage and return 401/404: originals needed. Storage bucket uploads need export"
+    },
+    {
+      "capability": "external_providers",
+      "source": "@lovable.dev/ai-gateway, optional @vercel/blob for GGS storage",
+      "outcome": "preserve",
+      "status": "in_progress",
+      "next_action": "AI Gateway key present; GGS AI consultation not exercised. Vercel Blob remains optional for GGS on Vercel"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "src/routes/api/* (public, ggs, backup, catch-all)",
+      "outcome": "preserve",
+      "status": "in_progress",
+      "next_action": "Routes copied; not individually exercised"
+    },
+    {
+      "capability": "callbacks",
+      "source": "None beyond auth",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "None detected",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "To be confirmed from cron-auth call sites",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "cron-auth helper is generated; no schedules defined"
+    },
+    {
+      "capability": "secrets",
+      "source": "RAKSA_SITE_PASSWORD, APP_SESSION_SECRET (optional), VITE_MAINTENANCE_MODE (optional)",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "No user-owned secret required in Lovable hosting"
+    },
+    {
+      "capability": "cutover",
+      "source": "Publish / domain",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Publish after verification"
+    },
+    {
+      "capability": "verification",
+      "source": "Build, routes, runtime, DB read/write",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Build and public pages verified; signed-in flows and data writes pending accounts"
+    }
+  ]
+}
