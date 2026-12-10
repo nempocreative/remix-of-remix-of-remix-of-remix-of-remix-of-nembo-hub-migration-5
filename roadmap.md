@@ -143,3 +143,5 @@
 - [x] Sesuaikan halaman preview dengan ukuran layar handphone (halaman Menu PDF tampil penuh tanpa terpotong).
 - [x] Video di preview Link Bio tidak presisi di bingkainya; tombol bagikan juga perlu dibenarkan.
 - [x] Preview Menu PDF: semua halaman berurutan ke bawah (digulir), tanpa tab angka.
+- [x] Sesuaikan preview Menu Digital: tombol pesan terbaca, tab bab mengikuti posisi gulir.
+- [x] Hapus teks keterangan "Nama usaha, menu, dan harga makanan hanya contoh…" dari preview Menu PDF.

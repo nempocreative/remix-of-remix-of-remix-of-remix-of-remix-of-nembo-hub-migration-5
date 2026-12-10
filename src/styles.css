@@ -3009,6 +3009,7 @@ html, body, #root {
 .home-section-service-directory .text-card-foreground { color: var(--color-card-foreground); }
 .public-menu-preview { color: var(--pv-menu-paper); }
 .public-menu-preview :is(p, button, a) { color: inherit; }
+.public-menu-preview :is(a, button).bg-secondary { color: var(--color-secondary-foreground); }
 .public-menu-preview .text-pv-menu-red { color: var(--pv-menu-red); }
 .public-menu-preview .bg-pv-menu-red { background-color: var(--pv-menu-red); color: var(--pv-menu-paper); }
 .public-menu-preview .bg-pv-menu-ink\/85 { background-color: color-mix(in oklab, var(--pv-menu-ink) 85%, transparent); }

@@ -137,7 +137,17 @@ const MENU_PAGES: MenuPage[] = [
 
 export default function MenuBookPage() {
   const bookRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState(0);
+
+  // Keep the highlighted tab visible inside the horizontally scrolling tab bar.
+  useEffect(() => {
+    const nav = navRef.current;
+    const tab = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !tab) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nav.scrollTo({ left: tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2, behavior: smooth ? "smooth" : "instant" });
+  }, [current]);
 
   // This page sits outside SiteShell, so it resets the scroll position itself when opened from mid-page.
   useEffect(() => {
@@ -198,7 +208,7 @@ export default function MenuBookPage() {
           </div>
         </div>
 
-        <nav aria-label="Bab menu" className="sticky top-0 z-20 mt-5 flex gap-2 overflow-x-auto bg-pv-menu-ink/85 px-4 py-2.5 shadow-lg backdrop-blur">
+        <nav ref={navRef} aria-label="Bab menu" className="sticky top-0 z-20 mt-5 flex gap-2 overflow-x-auto bg-pv-menu-ink/85 px-4 py-2.5 shadow-lg backdrop-blur">
           {MENU_PAGES.map((page, i) => (
             <Button variant="ghost"
               key={page.id}

@@ -41,7 +41,6 @@ export default function MenuPdfPreview() {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button asChild variant="secondary"><a href={digitalOfferOrderUrl(NEMPO_CONSULT_URL, "menu-pdf")} target="_blank" rel="noopener noreferrer">Pesan Menu PDF<ArrowUpRight /></a></Button>
         </div>
-        <p className="mt-5 text-center text-xs opacity-75">Nama usaha, menu, dan harga makanan hanya contoh. Desain menu oleh Nempo.id Creative Company.</p>
       </main>
     </div>
   );
