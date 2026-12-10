@@ -1,9 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { NempoShell } from "@/components/nempo-shell";
+import { isRetiredAdminPath } from "@/lib/public-route-policy";
 
 // All NEMPO pages (event, services, year book, program, ...) are
 // matched inside the app itself; this catch-all hands every path to it.
 export const Route = createFileRoute("/$")({
+  beforeLoad: ({ params }) => {
+    if (isRetiredAdminPath(params._splat ?? '')) throw notFound();
+  },
   head: () => ({
     meta: [
       { title: "Nempo.id — Creative Company Jawa Barat" },

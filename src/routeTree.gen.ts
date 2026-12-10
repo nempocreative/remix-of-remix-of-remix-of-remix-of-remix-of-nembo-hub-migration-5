@@ -35,12 +35,8 @@ import { Route as TumblerCustomRouteImport } from './routes/tumbler-custom'
 import { Route as WebDevelopmentRouteImport } from './routes/web-development'
 import { Route as WeddingInvitationRouteImport } from './routes/wedding-invitation'
 import { Route as WeddingOrganizerRouteImport } from './routes/wedding-organizer'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AdminSplatRouteImport } from './routes/admin.$'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as ApiBackupRouteImport } from './routes/api/backup'
-import { Route as CmsIndexRouteImport } from './routes/cms.index'
-import { Route as CmsSplatRouteImport } from './routes/cms.$'
 import { Route as GarutBeansSplatRouteImport } from './routes/garut-beans.$'
 import { Route as PreviewIndexRouteImport } from './routes/preview.index'
 import { Route as PreviewLinkBioRouteImport } from './routes/preview.link-bio'
@@ -213,16 +209,6 @@ const WeddingOrganizerRoute = WeddingOrganizerRouteImport.update({
   path: '/wedding-organizer',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/admin/',
-  path: '/admin/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminSplatRoute = AdminSplatRouteImport.update({
-  id: '/admin/$',
-  path: '/admin/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiSplatRoute = ApiSplatRouteImport.update({
   id: '/api/$',
   path: '/api/$',
@@ -231,16 +217,6 @@ const ApiSplatRoute = ApiSplatRouteImport.update({
 const ApiBackupRoute = ApiBackupRouteImport.update({
   id: '/api/backup',
   path: '/api/backup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CmsIndexRoute = CmsIndexRouteImport.update({
-  id: '/cms/',
-  path: '/cms/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CmsSplatRoute = CmsSplatRouteImport.update({
-  id: '/cms/$',
-  path: '/cms/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GarutBeansSplatRoute = GarutBeansSplatRouteImport.update({
@@ -491,10 +467,8 @@ export interface FileRoutesByFullPath {
   '/web-development': typeof WebDevelopmentRoute
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
   '/wedding-organizer': typeof WeddingOrganizerRoute
-  '/admin/$': typeof AdminSplatRoute
   '/api/$': typeof ApiSplatRoute
   '/api/backup': typeof ApiBackupRoute
-  '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/preview/link-bio': typeof PreviewLinkBioRoute
   '/preview/menu-digital': typeof PreviewMenuDigitalRoute
@@ -518,8 +492,6 @@ export interface FileRoutesByFullPath {
   '/year-book/komunitas': typeof YearBookKomunitasRoute
   '/year-book/organisasi': typeof YearBookOrganisasiRoute
   '/year-book/ucapan-spesial': typeof YearBookUcapanSpesialRoute
-  '/admin/': typeof AdminIndexRoute
-  '/cms/': typeof CmsIndexRoute
   '/preview/': typeof PreviewIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/year-book/': typeof YearBookIndexRoute
@@ -566,10 +538,8 @@ export interface FileRoutesByTo {
   '/web-development': typeof WebDevelopmentRoute
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
   '/wedding-organizer': typeof WeddingOrganizerRoute
-  '/admin/$': typeof AdminSplatRoute
   '/api/$': typeof ApiSplatRoute
   '/api/backup': typeof ApiBackupRoute
-  '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/preview/link-bio': typeof PreviewLinkBioRoute
   '/preview/menu-digital': typeof PreviewMenuDigitalRoute
@@ -593,8 +563,6 @@ export interface FileRoutesByTo {
   '/year-book/komunitas': typeof YearBookKomunitasRoute
   '/year-book/organisasi': typeof YearBookOrganisasiRoute
   '/year-book/ucapan-spesial': typeof YearBookUcapanSpesialRoute
-  '/admin': typeof AdminIndexRoute
-  '/cms': typeof CmsIndexRoute
   '/preview': typeof PreviewIndexRoute
   '/program': typeof ProgramIndexRoute
   '/year-book': typeof YearBookIndexRoute
@@ -642,10 +610,8 @@ export interface FileRoutesById {
   '/web-development': typeof WebDevelopmentRoute
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
   '/wedding-organizer': typeof WeddingOrganizerRoute
-  '/admin/$': typeof AdminSplatRoute
   '/api/$': typeof ApiSplatRoute
   '/api/backup': typeof ApiBackupRoute
-  '/cms/$': typeof CmsSplatRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/preview/link-bio': typeof PreviewLinkBioRoute
   '/preview/menu-digital': typeof PreviewMenuDigitalRoute
@@ -669,8 +635,6 @@ export interface FileRoutesById {
   '/year-book/komunitas': typeof YearBookKomunitasRoute
   '/year-book/organisasi': typeof YearBookOrganisasiRoute
   '/year-book/ucapan-spesial': typeof YearBookUcapanSpesialRoute
-  '/admin/': typeof AdminIndexRoute
-  '/cms/': typeof CmsIndexRoute
   '/preview/': typeof PreviewIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/year-book/': typeof YearBookIndexRoute
@@ -719,10 +683,8 @@ export interface FileRouteTypes {
     | '/web-development'
     | '/wedding-invitation'
     | '/wedding-organizer'
-    | '/admin/$'
     | '/api/$'
     | '/api/backup'
-    | '/cms/$'
     | '/garut-beans/$'
     | '/preview/link-bio'
     | '/preview/menu-digital'
@@ -746,8 +708,6 @@ export interface FileRouteTypes {
     | '/year-book/komunitas'
     | '/year-book/organisasi'
     | '/year-book/ucapan-spesial'
-    | '/admin/'
-    | '/cms/'
     | '/preview/'
     | '/program/'
     | '/year-book/'
@@ -794,10 +754,8 @@ export interface FileRouteTypes {
     | '/web-development'
     | '/wedding-invitation'
     | '/wedding-organizer'
-    | '/admin/$'
     | '/api/$'
     | '/api/backup'
-    | '/cms/$'
     | '/garut-beans/$'
     | '/preview/link-bio'
     | '/preview/menu-digital'
@@ -821,8 +779,6 @@ export interface FileRouteTypes {
     | '/year-book/komunitas'
     | '/year-book/organisasi'
     | '/year-book/ucapan-spesial'
-    | '/admin'
-    | '/cms'
     | '/preview'
     | '/program'
     | '/year-book'
@@ -869,10 +825,8 @@ export interface FileRouteTypes {
     | '/web-development'
     | '/wedding-invitation'
     | '/wedding-organizer'
-    | '/admin/$'
     | '/api/$'
     | '/api/backup'
-    | '/cms/$'
     | '/garut-beans/$'
     | '/preview/link-bio'
     | '/preview/menu-digital'
@@ -896,8 +850,6 @@ export interface FileRouteTypes {
     | '/year-book/komunitas'
     | '/year-book/organisasi'
     | '/year-book/ucapan-spesial'
-    | '/admin/'
-    | '/cms/'
     | '/preview/'
     | '/program/'
     | '/year-book/'
@@ -945,10 +897,8 @@ export interface RootRouteChildren {
   WebDevelopmentRoute: typeof WebDevelopmentRoute
   WeddingInvitationRoute: typeof WeddingInvitationRouteWithChildren
   WeddingOrganizerRoute: typeof WeddingOrganizerRoute
-  AdminSplatRoute: typeof AdminSplatRoute
   ApiSplatRoute: typeof ApiSplatRoute
   ApiBackupRoute: typeof ApiBackupRoute
-  CmsSplatRoute: typeof CmsSplatRoute
   PreviewLinkBioRoute: typeof PreviewLinkBioRoute
   PreviewMenuDigitalRoute: typeof PreviewMenuDigitalRoute
   PreviewMenuPdfRoute: typeof PreviewMenuPdfRoute
@@ -970,8 +920,6 @@ export interface RootRouteChildren {
   YearBookKomunitasRoute: typeof YearBookKomunitasRoute
   YearBookOrganisasiRoute: typeof YearBookOrganisasiRoute
   YearBookUcapanSpesialRoute: typeof YearBookUcapanSpesialRoute
-  AdminIndexRoute: typeof AdminIndexRoute
-  CmsIndexRoute: typeof CmsIndexRoute
   PreviewIndexRoute: typeof PreviewIndexRoute
   ProgramIndexRoute: typeof ProgramIndexRoute
   YearBookIndexRoute: typeof YearBookIndexRoute
@@ -1163,20 +1111,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WeddingOrganizerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/': {
-      id: '/admin/'
-      path: '/admin'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/$': {
-      id: '/admin/$'
-      path: '/admin/$'
-      fullPath: '/admin/$'
-      preLoaderRoute: typeof AdminSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/$': {
       id: '/api/$'
       path: '/api/$'
@@ -1189,20 +1123,6 @@ declare module '@tanstack/react-router' {
       path: '/api/backup'
       fullPath: '/api/backup'
       preLoaderRoute: typeof ApiBackupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cms/': {
-      id: '/cms/'
-      path: '/cms'
-      fullPath: '/cms/'
-      preLoaderRoute: typeof CmsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cms/$': {
-      id: '/cms/$'
-      path: '/cms/$'
-      fullPath: '/cms/$'
-      preLoaderRoute: typeof CmsSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/garut-beans/$': {
@@ -1588,10 +1508,8 @@ const rootRouteChildren: RootRouteChildren = {
   WebDevelopmentRoute: WebDevelopmentRoute,
   WeddingInvitationRoute: WeddingInvitationRouteWithChildren,
   WeddingOrganizerRoute: WeddingOrganizerRoute,
-  AdminSplatRoute: AdminSplatRoute,
   ApiSplatRoute: ApiSplatRoute,
   ApiBackupRoute: ApiBackupRoute,
-  CmsSplatRoute: CmsSplatRoute,
   PreviewLinkBioRoute: PreviewLinkBioRoute,
   PreviewMenuDigitalRoute: PreviewMenuDigitalRoute,
   PreviewMenuPdfRoute: PreviewMenuPdfRoute,
@@ -1613,8 +1531,6 @@ const rootRouteChildren: RootRouteChildren = {
   YearBookKomunitasRoute: YearBookKomunitasRoute,
   YearBookOrganisasiRoute: YearBookOrganisasiRoute,
   YearBookUcapanSpesialRoute: YearBookUcapanSpesialRoute,
-  AdminIndexRoute: AdminIndexRoute,
-  CmsIndexRoute: CmsIndexRoute,
   PreviewIndexRoute: PreviewIndexRoute,
   ProgramIndexRoute: ProgramIndexRoute,
   YearBookIndexRoute: YearBookIndexRoute,

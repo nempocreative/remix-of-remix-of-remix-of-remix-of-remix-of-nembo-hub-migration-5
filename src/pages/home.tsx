@@ -946,8 +946,8 @@ export default function Home() {
         .home-section-service-promos { order: 20; }
         .home-section-jeep { order: 21; }
         .home-section-facts { order: 11; }
-        .home-section-service-directory { order: 12; }
-        .home-section-upcoming { order: 13; }
+        .home-section-upcoming { order: 12; }
+        .home-section-service-directory { order: 13; }
         .home-section-partnership { order: 90; }
         .home-section-organizer { order: 110; }
         .home-section-partners { order: 120; }

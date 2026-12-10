@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Router } from "@/lib/wouter";
 import App from "./App";
-import "./index.css";
+// Dormant CMS source: its stylesheet must not enter the public site's CSS graph.
 
 const FONTS: string[] = ["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"];
 

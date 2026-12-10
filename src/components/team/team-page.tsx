@@ -4,12 +4,10 @@ import { ArrowLeft, ArrowRight, Eye, EyeOff, KeyRound, LoaderCircle, LogOut, Use
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { teamLoginAddress } from '@/lib/team-login';
-import { ADMIN_ID_ALIASES } from '@/apps/cms/lib/admin-login';
 import TeamWorkspaceView from './team-workspace-view';
 import { refreshTeamSession, useTeamSession } from '@/lib/team-session';
 import { useServerFn } from '@tanstack/react-start';
 import { ensureConfiguredTeamAccount } from '@/lib/team-bootstrap.functions';
-import { ensureConfiguredAdminAccount } from '@/lib/admin-bootstrap.functions';
 
 export default function TeamPage() {
   const { ready, member } = useTeamSession();
@@ -19,7 +17,6 @@ export default function TeamPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const ensureAccount = useServerFn(ensureConfiguredTeamAccount);
-  const ensureAdminAccount = useServerFn(ensureConfiguredAdminAccount);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -38,19 +35,6 @@ export default function TeamPage() {
         ({ error: authError } = await supabase.auth.signInWithPassword({ email: teamLoginAddress('nempoteam'), password: cleanPassword }));
       }
       if (authError) {
-        const adminEmail = ADMIN_ID_ALIASES['nempoadmin'];
-        if (adminEmail) {
-          let { error: adminError } = await supabase.auth.signInWithPassword({ email: adminEmail, password: cleanPassword });
-          if (adminError) {
-            const adminRestored = await ensureAdminAccount({ data: { id: 'nempoadmin', password: cleanPassword } }).catch(() => ({ ok: false as const }));
-            if (adminRestored.ok) ({ error: adminError } = await supabase.auth.signInWithPassword({ email: adminEmail, password: adminRestored.secret }));
-          }
-          if (!adminError) {
-            setPassword('');
-            window.location.assign('/admin');
-            return;
-          }
-        }
         throw new Error('Password salah. Silakan coba lagi.');
       }
       await refreshTeamSession();

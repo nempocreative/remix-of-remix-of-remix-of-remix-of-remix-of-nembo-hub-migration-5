@@ -33,7 +33,7 @@ use the editor.
 - Visitor-access integration tests call the connected Data API with the publishable key only; why: privileged SQL checks alone cannot verify the access a real visitor receives.
 - The legacy CSS transform marks only Nempo Creative Team's own declarations important, including when merged into layered bundles; why: deployment chunk ordering must not override the preview's team design, while the carousel's inline movement remains free.
 - Render the existing Crew carousel in the community page, with an explicit community leaf route mounting NempoShell; why: preserve member photos and interactions while keeping the homepage free of the Crew section and giving the community its own metadata.
-- Keep the three homepage digital offers and order-message pricing in browser-safe data, rendered directly after the company introduction; why: the homepage promotes priced products without duplicating the navigation grid.
+- Keep the three homepage digital offers and order-message pricing in browser-safe data, rendered after the upcoming-event section beneath the company introduction; why: upcoming events come first without duplicating the navigation grid.
 
 - Product examples use dedicated leaf routes outside the shared site shell; their media (and the homepage digital-offer thumbnails) is tracked in `src/assets/digital-preview/` next to its pointer and code imports the real file; why: each preview opens as a focused example, and the media must survive a remix or a deploy outside Lovable.
 - The homepage digital offers show one whole card per slide on phones, two on tablets and three on wide screens, never a partly visible card; why: the owner wants the packages in one precise row on every screen.
@@ -42,3 +42,5 @@ use the editor.
 - `/preview` redirects to the digital services chooser, in both the TanStack index route and the Nempo compatibility switch; why: the bare address must never fall through to a generic or missing page.
 - Product example pages are view-only (no file download) and laid out as a phone-width column on every screen; their default text colour lives in `@layer base` so each example's own `text-*` class wins; why: the owner wants examples opened, not taken, and an unlayered colour hid the back button and titles.
 - An absolutely positioned control is a plain `<button>`, not the shared `Button`; why: `Button`'s elevate classes force `position: relative`, which dropped the Link Bio share button into the flow and left a gap under the video.
+- Keep CMS entry points out of the public route tree and team login imports; retired CMS paths return not found before loading the public shell, because the separate admin must not enter the site's deployment graph.
+- Exclude dormant CMS sources from public Tailwind scanning and stylesheet imports, because even unmounted admin styles must not inflate the public CSS payload.

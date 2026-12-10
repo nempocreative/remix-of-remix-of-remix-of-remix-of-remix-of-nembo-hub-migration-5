@@ -11,6 +11,10 @@
 - [ ] Akun admin dan tim belum dibuat di proyek ini; alur masuk admin/tim belum diuji.
 
 ## Current requests
+- [x] Keluarkan muatan admin CMS dari situs publik dan putuskan jalur login tim ke admin; rute admin/CMS dihapus, alamatnya 404, impor admin dari login tim dan pemindaian gaya admin dihentikan. Pratinjau yang sedang berjalan masih menyimpan tautan CSS lama pada manifest sementara; tidak ada impor CSS admin pada kode terbaru.
+- [x] Samakan tampilan depan kartu preview Menu PDF dengan Link Bio dan Menu Digital di beranda.
+- [x] Naikkan Segera Hadir tepat di bawah Kenal Lebih Dekat (urutan 11, 12, 13 untuk pengenalan, acara, paket digital).
+- [x] Paskan gambar depan Dapur Ambu pada makanan, bukan tulisan sampul yang terpotong; klik gambar membuka empat halaman Menu PDF dan Kembali berfungsi.
 - [ ] Sesuaikan harga Link Bio dengan acuan Linktree, tambah tahunan lebih hemat, dan Menu Digital sedikit lebih mahal. Menunggu pilihan harga pengguna; harga lama belum diubah.
 - [x] Bedakan aksen warna setiap kartu paket.
 - [x] Pasang rusa pada shape ikon judul Paket Digital Usahamu, tanpa rusa di preview.
