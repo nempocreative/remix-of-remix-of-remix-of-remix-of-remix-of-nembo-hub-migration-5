@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { digitalOfferOrderUrl } from "@/data/home-digital-offers";
@@ -19,9 +18,6 @@ const pages = [
 
 
 export default function MenuPdfPreview() {
-  const [current, setCurrent] = useState(0);
-  const page = pages[current];
-  if (!page) return null;
   return (
     <div className="public-digital-preview min-h-dvh bg-pv-ink text-pv-ink-foreground">
       <header className="border-b border-pv-ink-foreground/15">
@@ -32,10 +28,16 @@ export default function MenuPdfPreview() {
       </header>
       <main className="mx-auto max-w-md px-4 py-4">
         <div className="mb-3 text-center"><h1 className="text-2xl font-bold">Dapur Ambu</h1><p className="mt-1 text-xs opacity-75">Masakan Sunda · Contoh desain menu</p></div>
-        <div className="mb-3 flex justify-center gap-1" role="group" aria-label="Pilih halaman PDF">
-          {pages.map((item, index) => <Button key={item.title} size="sm" variant={current === index ? "secondary" : "ghost"} aria-pressed={current === index} onClick={() => setCurrent(index)}>Hal. {index + 1}</Button>)}
-        </div>
-        <figure><img src={page.image} draggable={false} onContextMenu={(event) => event.preventDefault()} alt={`Halaman ${current + 1}: ${page.title}`} width={962} height={1360} decoding="async" className="mx-auto h-auto max-h-[calc(100dvh-15rem)] min-h-64 w-auto max-w-full shadow-lg" /><figcaption className="mt-3 text-center text-xs text-pv-bronze-soft">{current + 1} / 4 · {page.title}</figcaption></figure>
+        <ol className="space-y-4" aria-label="Halaman menu">
+          {pages.map((item, index) => (
+            <li key={item.title}>
+              <figure>
+                <img src={item.image} draggable={false} onContextMenu={(event) => event.preventDefault()} alt={`Halaman ${index + 1}: ${item.title}`} width={962} height={1360} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} decoding="async" className="h-auto w-full shadow-lg" />
+                <figcaption className="mt-2 text-center text-xs text-pv-bronze-soft">{index + 1} / {pages.length} · {item.title}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ol>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button asChild variant="secondary"><a href={digitalOfferOrderUrl(NEMPO_CONSULT_URL, "menu-pdf")} target="_blank" rel="noopener noreferrer">Pesan Menu PDF<ArrowUpRight /></a></Button>
         </div>
