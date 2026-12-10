@@ -934,15 +934,15 @@ export default function Home() {
           gap: 1.5rem;
         }
         .home-section-categories { order: 10; }
-        .home-section-tagline { order: 16; }
-        .home-section-organizer-video { order: 15; }
+        .home-section-tagline { order: 17; }
+        .home-section-organizer-video { order: 16; }
         .home-section-recommendations { order: 30; }
         .home-section-itineraries { order: 40; }
         .home-section-creator-team { order: 18; }
         .home-section-promo { order: 13; }
         .home-section-cafe { order: 52; }
         .home-section-events { order: 50; }
-        .home-section-momen-digital { order: 45; }
+        .home-section-momen-digital { order: 15; }
         .home-section-service-promos { order: 20; }
         .home-section-jeep { order: 21; }
         .home-section-facts { order: 11; }
