@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "344f8aff-73b1-4444-93b5-3a91aaa33644",
-  "project_id": "54ce1e95-0427-4a2f-99e5-5d3ca6985fd7",
-  "url": "/__l5e/assets-v1/344f8aff-73b1-4444-93b5-3a91aaa33644/bukumenu-float-yuzu.webp",
-  "r2_key": "a/v1/54ce1e95-0427-4a2f-99e5-5d3ca6985fd7/344f8aff-73b1-4444-93b5-3a91aaa33644/bukumenu-float-yuzu.webp",
-  "original_filename": "bukumenu-float-yuzu.webp",
-  "size": 17204,
   "content_type": "image/webp",
-  "created_at": "2026-12-10T18:37:41Z"
+  "created_at": "2026-12-10T18:37:41Z",
+  "original_filename": "bukumenu-float-yuzu.webp",
+  "project_id": "e9123133-a3a4-4409-8b7f-0e8e39cc016d",
+  "r2_key": "a/v1/e9123133-a3a4-4409-8b7f-0e8e39cc016d/344f8aff-73b1-4444-93b5-3a91aaa33644/bukumenu-float-yuzu.webp",
+  "size": 17204,
+  "url": "/__l5e/assets-v1/344f8aff-73b1-4444-93b5-3a91aaa33644/bukumenu-float-yuzu.webp",
+  "version": 1
 }

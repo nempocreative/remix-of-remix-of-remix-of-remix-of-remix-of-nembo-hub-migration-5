@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "6bdbe4a0-d86f-4b47-9a58-44c7b583ea5c",
-  "project_id": "54ce1e95-0427-4a2f-99e5-5d3ca6985fd7",
-  "url": "/__l5e/assets-v1/6bdbe4a0-d86f-4b47-9a58-44c7b583ea5c/kala-muda-welcome-poster.webp",
-  "r2_key": "a/v1/54ce1e95-0427-4a2f-99e5-5d3ca6985fd7/6bdbe4a0-d86f-4b47-9a58-44c7b583ea5c/kala-muda-welcome-poster.webp",
-  "original_filename": "kala-muda-welcome-poster.webp",
-  "size": 186860,
   "content_type": "image/webp",
-  "created_at": "2026-12-10T18:31:32Z"
+  "created_at": "2026-12-10T18:31:32Z",
+  "original_filename": "kala-muda-welcome-poster.webp",
+  "project_id": "e9123133-a3a4-4409-8b7f-0e8e39cc016d",
+  "r2_key": "a/v1/e9123133-a3a4-4409-8b7f-0e8e39cc016d/6bdbe4a0-d86f-4b47-9a58-44c7b583ea5c/kala-muda-welcome-poster.webp",
+  "size": 186860,
+  "url": "/__l5e/assets-v1/6bdbe4a0-d86f-4b47-9a58-44c7b583ea5c/kala-muda-welcome-poster.webp",
+  "version": 1
 }
