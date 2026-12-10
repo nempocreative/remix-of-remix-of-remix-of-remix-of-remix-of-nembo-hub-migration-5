@@ -137,3 +137,7 @@
 - [x] Menu PDF: Rp250.000 untuk 3 lembar, lembar tambahan Rp100.000 (pilihan pemilik).
 - [x] Tanam media layanan digital beranda + halaman preview ke dalam repo (berkas asli di samping pointer, kode memakai berkas asli) supaya tidak hilang saat di-remix.
 - [ ] Pengguna melaporkan halaman preview masih 404; tidak bisa direproduksi (tombol Lihat Preview, gambar kartu, dan alamat langsung /preview/* terbuka normal). Menunggu keterangan pengguna: tombol/alamat mana.
+- [x] Preview hanya bisa dibuka, tidak bisa diunduh (hapus tombol unduh PDF di preview Menu PDF).
+- [x] Tombol Kembali di preview dilaporkan tidak terlihat; periksa dan perjelas.
+- [x] Preview Menu PDF dilaporkan tidak sesuai / tidak menampilkan halaman penuh; periksa di beranda dan di halaman preview.
+- [x] Sesuaikan halaman preview dengan ukuran layar handphone (halaman Menu PDF tampil penuh tanpa terpotong).

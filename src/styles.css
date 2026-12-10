@@ -2857,9 +2857,10 @@ html, body, #root {
   --color-muted-foreground: oklch(48% 0.012 70);
   --color-border: oklch(84% 0.015 70);
   --color-ring: var(--pv-bronze);
-  color: var(--color-foreground);
   letter-spacing: 0;
 }
+/* Default text colour sits in the base layer so each example's own text-* class wins. */
+@layer base { .public-digital-preview { color: var(--color-foreground); } }
 .public-digital-preview .font-logo { font-family: "Plus Jakarta Sans", sans-serif; }
 .public-digital-preview .font-display { font-family: Georgia, serif; }
 .public-digital-preview .creator-skip-link { position: fixed; top: -100px; left: 12px; z-index: 100; }

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Eye, FileText, MessageCircle, Rocket } from "lucide-react";
+import { ArrowUpRight, Check, Eye, MessageCircle, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DeerMascot } from "@/components/deer-mascot";
 import { Link } from "@tanstack/react-router";
@@ -10,6 +10,8 @@ import bioLogo from "@/assets/digital-preview/linkbio-logo-kopi-karsa.webp";
 import menuFood from "@/assets/digital-preview/bukumenu-float-promo-salmon.webp";
 import menuLogo from "@/assets/digital-preview/bukumenu-logo.webp";
 import pdfCover from "@/assets/digital-preview/menu-pdf-cover.webp";
+import pdfThumb2 from "@/assets/digital-preview/menu-pdf-thumb-2.webp";
+import pdfThumb3 from "@/assets/digital-preview/menu-pdf-thumb-3.webp";
 
 export function NempoServicesSection() {
   const [period, setPeriod] = useState<DigitalBilling>("monthly");
@@ -108,7 +110,11 @@ export function NempoServicesSection() {
                 ) : offer.id === "menu-digital" ? (
                   <div className="relative h-full"><img src={menuFood} alt="Cuplikan menu Salmon Lovers Sushi Nami" loading="lazy" className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-card/95 px-3 py-2 text-card-foreground"><img src={menuLogo} alt="" className="h-8 w-8 rounded-full object-cover" /><div className="min-w-0"><p className="text-xs font-bold">Sushi Nami</p><p className="text-[10px] text-muted-foreground">Promo · Menu · Bundling</p></div><ArrowUpRight aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-primary" /></div></div>
                 ) : (
-                  <div className="relative h-full"><img src={pdfCover} alt="Cuplikan Menu PDF Dapur Ambu" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center" /><div className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-card/95 px-3 py-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground"><FileText aria-hidden="true" className="h-4 w-4" /></span><div className="min-w-0"><p className="text-xs font-bold">Dapur Ambu</p><p className="text-[10px] text-muted-foreground">Masakan Sunda · Menu PDF</p></div><ArrowUpRight aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-primary" /></div></div>
+                  <div className="flex h-full items-center justify-center gap-2 py-2">
+                    {[pdfCover, pdfThumb2, pdfThumb3].map((src, pageIndex) => (
+                      <img key={src} src={src} alt={pageIndex === 0 ? "Cuplikan Menu PDF Dapur Ambu, tiga halaman penuh" : ""} width={400} height={565} loading="lazy" decoding="async" className="h-full w-auto rounded-sm shadow-md" />
+                    ))}
+                  </div>
                 )}
               </Link>
               <p className="mt-3 min-h-20 text-sm leading-relaxed text-muted-foreground">{offer.description}</p>

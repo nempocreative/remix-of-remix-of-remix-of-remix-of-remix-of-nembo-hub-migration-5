@@ -40,3 +40,4 @@ use the editor.
 
 - Digital preview bodies live in route-independent components shared by leaf routes and the Nempo compatibility switch; why: preview-shell navigation must resolve the same pages as direct TanStack navigation without importing route modules.
 - `/preview` redirects to the digital services chooser, in both the TanStack index route and the Nempo compatibility switch; why: the bare address must never fall through to a generic or missing page.
+- Product example pages are view-only (no file download) and laid out as a phone-width column on every screen; their default text colour lives in `@layer base` so each example's own `text-*` class wins; why: the owner wants examples opened, not taken, and an unlayered colour hid the back button and titles.
