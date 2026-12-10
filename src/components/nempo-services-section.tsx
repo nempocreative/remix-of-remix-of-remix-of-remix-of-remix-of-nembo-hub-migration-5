@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Eye, FileText, MessageCircle, Pause, Play, Rocket } from "lucide-react";
+import { ArrowUpRight, Check, Eye, FileText, MessageCircle, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DeerMascot } from "@/components/deer-mascot";
 import { Link } from "@tanstack/react-router";
@@ -138,10 +138,6 @@ export function NempoServicesSection() {
               </button>
             ))}
           </div>
-          <Button type="button" size="sm" variant="ghost" onClick={() => setPlaying((value) => !value)}>
-            {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-            {playing ? "Jeda" : "Putar"}
-          </Button>
         </div>
       )}
     </section>

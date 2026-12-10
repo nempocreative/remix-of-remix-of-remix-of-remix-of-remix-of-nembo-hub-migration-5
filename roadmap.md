@@ -132,3 +132,4 @@
 - [x] Tombol "Login" dihapus dari menu atas web (halaman /team tetap bisa dibuka lewat alamat langsung).
 - [ ] Catatan arsip media di database (`media_archive`) masih memuat alamat lama untuk 19 berkas; berkas data awal dan `src/data/media-archive.json` sudah benar. Tidak memengaruhi tampilan situs.
 - [x] Paket digital: dua kartu penuh per slide di HP/tablet (tanpa kartu terpotong), kartu ketiga di slide berikutnya.
+- [x] Tombol Putar/Jeda di carousel paket digital dihapus; titik penanda tetap menghentikan pergeseran otomatis.
