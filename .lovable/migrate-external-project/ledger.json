@@ -6,7 +6,7 @@
       "source": "TanStack Start v1 React 19 app (routes, components, pages, sub-apps, assets, styles)",
       "outcome": "migrate",
       "status": "verified",
-      "next_action": "Copied; build OK; home, portfolio, event, GGS, Raksa, CMS pages load without errors"
+      "next_action": "Copied; build OK; home, portfolio, event, Raksa, CMS pages load without errors"
     },
     {
       "capability": "schema",
@@ -20,7 +20,7 @@
       "source": "Bundled seeds only (database/external/02-seed.sql); no production export attached",
       "outcome": "migrate",
       "status": "pending",
-      "next_action": "Bundled seed loaded (11 banners, 7 partners, 12 portfolio events, 1 event, 40 team prices, 1 client package). Live records (GGS settings/sales, bookings, registrations, CMS edits) need CSV/JSON exports from the old project"
+      "next_action": "Bundled seed loaded (11 banners, 7 partners, 12 portfolio events, 1 event, 40 team prices, 1 client package). Live records (registrations, submissions, CMS edits; GGS data excluded, that site was removed by the owner) need CSV/JSON exports from the old project"
     },
     {
       "capability": "auth_identities",
@@ -48,7 +48,7 @@
       "source": "@lovable.dev/ai-gateway, optional @vercel/blob for GGS storage",
       "outcome": "preserve",
       "status": "in_progress",
-      "next_action": "AI Gateway key present; GGS AI consultation not exercised. Vercel Blob remains optional for GGS on Vercel"
+      "next_action": "AI Gateway key present; no AI feature exercised (GGS consultation was removed with the GGS site)"
     },
     {
       "capability": "public_endpoints",

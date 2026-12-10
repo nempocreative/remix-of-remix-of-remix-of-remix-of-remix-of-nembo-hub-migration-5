@@ -1,10 +1,12 @@
 # Migration roadmap — Nempo.id (remix of garut-migration-hub-5)
 
 ## Migrasi ke proyek ini (2026-12-10)
-- [x] Kode, media ter-track, dan pustaka disalin dari GitHub; build OK; beranda, portofolio, event, GGS, Raksa Bumi, CMS terbuka tanpa error.
+- [x] Kode, media ter-track, dan pustaka disalin dari GitHub; build OK; beranda, portofolio, event, Raksa Bumi, CMS terbuka tanpa error.
 - [x] Lovable Cloud aktif: 48 tabel, 12 fungsi, aturan akses, 4 folder berkas privat; isi awal bawaan dimuat.
 - [ ] 40 media halaman contoh (Link Bio, Menu Digital, Menu PDF) hanya ada di penyimpanan proyek lama; menunggu berkas asli dari pemilik.
-- [ ] Data live proyek lama (pengaturan/penjualan GGS, booking, pendaftaran, perubahan CMS, unggahan) dan akun pengguna; menunggu ekspor dari pemilik.
+- [ ] Data live proyek lama (pendaftaran, kiriman formulir, perubahan CMS, unggahan; tanpa GGS, web GGS sudah dihapus pemilik) dan akun pengguna; menunggu ekspor dari pemilik.
+- [ ] Pisahkan admin CMS dari situs publik; menunggu pilihan cara dari pemilik.
+- [ ] Sebutan GGS Beauty yang tersisa (mitra, portofolio Grand Opening, contoh klien, sisa gaya/tabel kosong); menunggu keputusan pemilik.
 - [ ] Akun admin dan tim belum dibuat di proyek ini; alur masuk admin/tim belum diuji.
 
 ## Current requests
