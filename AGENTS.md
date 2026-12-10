@@ -39,3 +39,4 @@ use the editor.
 - The homepage digital offers show one whole card per slide on phones, two on tablets and three on wide screens, never a partly visible card; why: the owner wants the packages in one precise row on every screen.
 
 - Digital preview bodies live in route-independent components shared by leaf routes and the Nempo compatibility switch; why: preview-shell navigation must resolve the same pages as direct TanStack navigation without importing route modules.
+- `/preview` redirects to the digital services chooser, in both the TanStack index route and the Nempo compatibility switch; why: the bare address must never fall through to a generic or missing page.

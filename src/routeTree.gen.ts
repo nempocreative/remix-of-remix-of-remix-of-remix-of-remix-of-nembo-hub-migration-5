@@ -42,6 +42,7 @@ import { Route as ApiBackupRouteImport } from './routes/api/backup'
 import { Route as CmsIndexRouteImport } from './routes/cms.index'
 import { Route as CmsSplatRouteImport } from './routes/cms.$'
 import { Route as GarutBeansSplatRouteImport } from './routes/garut-beans.$'
+import { Route as PreviewIndexRouteImport } from './routes/preview.index'
 import { Route as PreviewLinkBioRouteImport } from './routes/preview.link-bio'
 import { Route as PreviewMenuDigitalRouteImport } from './routes/preview.menu-digital'
 import { Route as PreviewMenuPdfRouteImport } from './routes/preview.menu-pdf'
@@ -246,6 +247,11 @@ const GarutBeansSplatRoute = GarutBeansSplatRouteImport.update({
   id: '/$',
   path: '/$',
   getParentRoute: () => GarutBeansRoute,
+} as any)
+const PreviewIndexRoute = PreviewIndexRouteImport.update({
+  id: '/preview/',
+  path: '/preview/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PreviewLinkBioRoute = PreviewLinkBioRouteImport.update({
   id: '/preview/link-bio',
@@ -514,6 +520,7 @@ export interface FileRoutesByFullPath {
   '/year-book/ucapan-spesial': typeof YearBookUcapanSpesialRoute
   '/admin/': typeof AdminIndexRoute
   '/cms/': typeof CmsIndexRoute
+  '/preview/': typeof PreviewIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/year-book/': typeof YearBookIndexRoute
   '/api/public/garut-beans-unlock': typeof ApiPublicGarutBeansUnlockRoute
@@ -588,6 +595,7 @@ export interface FileRoutesByTo {
   '/year-book/ucapan-spesial': typeof YearBookUcapanSpesialRoute
   '/admin': typeof AdminIndexRoute
   '/cms': typeof CmsIndexRoute
+  '/preview': typeof PreviewIndexRoute
   '/program': typeof ProgramIndexRoute
   '/year-book': typeof YearBookIndexRoute
   '/api/public/garut-beans-unlock': typeof ApiPublicGarutBeansUnlockRoute
@@ -663,6 +671,7 @@ export interface FileRoutesById {
   '/year-book/ucapan-spesial': typeof YearBookUcapanSpesialRoute
   '/admin/': typeof AdminIndexRoute
   '/cms/': typeof CmsIndexRoute
+  '/preview/': typeof PreviewIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/year-book/': typeof YearBookIndexRoute
   '/api/public/garut-beans-unlock': typeof ApiPublicGarutBeansUnlockRoute
@@ -739,6 +748,7 @@ export interface FileRouteTypes {
     | '/year-book/ucapan-spesial'
     | '/admin/'
     | '/cms/'
+    | '/preview/'
     | '/program/'
     | '/year-book/'
     | '/api/public/garut-beans-unlock'
@@ -813,6 +823,7 @@ export interface FileRouteTypes {
     | '/year-book/ucapan-spesial'
     | '/admin'
     | '/cms'
+    | '/preview'
     | '/program'
     | '/year-book'
     | '/api/public/garut-beans-unlock'
@@ -887,6 +898,7 @@ export interface FileRouteTypes {
     | '/year-book/ucapan-spesial'
     | '/admin/'
     | '/cms/'
+    | '/preview/'
     | '/program/'
     | '/year-book/'
     | '/api/public/garut-beans-unlock'
@@ -960,6 +972,7 @@ export interface RootRouteChildren {
   YearBookUcapanSpesialRoute: typeof YearBookUcapanSpesialRoute
   AdminIndexRoute: typeof AdminIndexRoute
   CmsIndexRoute: typeof CmsIndexRoute
+  PreviewIndexRoute: typeof PreviewIndexRoute
   ProgramIndexRoute: typeof ProgramIndexRoute
   YearBookIndexRoute: typeof YearBookIndexRoute
   ApiPublicGarutBeansUnlockRoute: typeof ApiPublicGarutBeansUnlockRoute
@@ -1198,6 +1211,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/garut-beans/$'
       preLoaderRoute: typeof GarutBeansSplatRouteImport
       parentRoute: typeof GarutBeansRoute
+    }
+    '/preview/': {
+      id: '/preview/'
+      path: '/preview'
+      fullPath: '/preview/'
+      preLoaderRoute: typeof PreviewIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/preview/link-bio': {
       id: '/preview/link-bio'
@@ -1595,6 +1615,7 @@ const rootRouteChildren: RootRouteChildren = {
   YearBookUcapanSpesialRoute: YearBookUcapanSpesialRoute,
   AdminIndexRoute: AdminIndexRoute,
   CmsIndexRoute: CmsIndexRoute,
+  PreviewIndexRoute: PreviewIndexRoute,
   ProgramIndexRoute: ProgramIndexRoute,
   YearBookIndexRoute: YearBookIndexRoute,
   ApiPublicGarutBeansUnlockRoute: ApiPublicGarutBeansUnlockRoute,

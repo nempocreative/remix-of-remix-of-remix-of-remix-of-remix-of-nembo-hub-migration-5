@@ -148,6 +148,9 @@ function Router() {
       <Route path="/preview/link-bio" component={LinkBioSamplePage} />
       <Route path="/preview/menu-digital" component={MenuBookPage} />
       <Route path="/preview/menu-pdf" component={MenuPdfPreview} />
+      <Route path="/preview">
+        <Redirect to="/digital-services" />
+      </Route>
 
       
       <Route path="/event" component={EventPage} />
