@@ -145,3 +145,5 @@
 - [x] Preview Menu PDF: semua halaman berurutan ke bawah (digulir), tanpa tab angka.
 - [x] Sesuaikan preview Menu Digital: tombol pesan terbaca, tab bab mengikuti posisi gulir.
 - [x] Hapus teks keterangan "Nama usaha, menu, dan harga makanan hanya contoh…" dari preview Menu PDF.
+- [x] Tambahkan file preview ke arsip cadangan media: 61 berkas tercatat (termasuk 42 media preview) di `src/data/media-archive.json`, seed pemulihan, dan tabel `media_archive`.
+- [ ] Snapshot struktur database tidak lagi menampilkan trigger `on_auth_user_confirmed_grant_admin` (pemberian peran admin otomatis); belum dipastikan apakah trigger hilang di proyek ini atau hanya tak terlihat oleh sesi sandbox. Periksa saat membuat akun admin.
