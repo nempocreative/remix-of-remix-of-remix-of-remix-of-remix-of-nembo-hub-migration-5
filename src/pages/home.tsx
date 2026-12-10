@@ -948,7 +948,7 @@ export default function Home() {
         .home-section-facts { order: 11; }
         .home-section-upcoming { order: 12; }
         .home-section-service-directory { order: 14; }
-        .home-section-partnership { order: 90; }
+        .home-section-partnership { order: 22; }
         .home-section-organizer { order: 110; }
         .home-section-partners { order: 120; }
       `}</style>
