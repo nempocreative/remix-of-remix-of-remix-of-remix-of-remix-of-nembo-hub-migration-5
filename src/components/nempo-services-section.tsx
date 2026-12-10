@@ -21,6 +21,7 @@ export function NempoServicesSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [scrollable, setScrollable] = useState(false);
   const [pages, setPages] = useState(1);
 
@@ -41,6 +42,13 @@ export function NempoServicesSection() {
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
+    // A fresh page always starts with Link Bio, not a restored horizontal position.
+    track.scrollTo({ left: 0, behavior: "instant" });
+    setActive(0);
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      setVisible(entry?.isIntersecting === true);
+    }, { threshold: 0.5 });
+    visibilityObserver.observe(track);
     const measure = () => {
       const max = track.scrollWidth - track.clientWidth;
       setScrollable(max > 4);
@@ -60,16 +68,16 @@ export function NempoServicesSection() {
     track.addEventListener("scroll", measure, { passive: true });
     const observer = new ResizeObserver(measure);
     observer.observe(track);
-    return () => { track.removeEventListener("scroll", measure); observer.disconnect(); };
+    return () => { track.removeEventListener("scroll", measure); observer.disconnect(); visibilityObserver.disconnect(); };
   }, []);
 
   useEffect(() => {
-    if (!playing || !scrollable) return;
+    if (!playing || !scrollable || !visible) return;
     const id = window.setInterval(() => {
       goTo(active + 1 >= pages ? 0 : active + 1);
     }, 5000);
     return () => window.clearInterval(id);
-  }, [playing, scrollable, active, pages]);
+  }, [playing, scrollable, visible, active, pages]);
   return (
     <section id="layanan-nempo" data-no-deer aria-labelledby="layanan-nempo-title" className="home-section-service-directory border-y border-border py-5 sm:py-7">
       <div className="mb-3 flex items-center gap-3">

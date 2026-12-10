@@ -11,6 +11,7 @@
 - [ ] Akun admin dan tim belum dibuat di proyek ini; alur masuk admin/tim belum diuji.
 
 ## Current requests
+- [x] Mulai paket digital dari Link Bio setiap refresh; pergeseran otomatis hanya berjalan ketika kartu terlihat.
 - [x] Keluarkan muatan admin CMS dari situs publik dan putuskan jalur login tim ke admin; rute admin/CMS dihapus, alamatnya 404, impor admin dari login tim dan pemindaian gaya admin dihentikan. Pratinjau yang sedang berjalan masih menyimpan tautan CSS lama pada manifest sementara; tidak ada impor CSS admin pada kode terbaru.
 - [x] Samakan tampilan depan kartu preview Menu PDF dengan Link Bio dan Menu Digital di beranda.
 - [x] Naikkan Segera Hadir tepat di bawah Kenal Lebih Dekat (urutan 11, 12, 13 untuk pengenalan, acara, paket digital).

@@ -37,6 +37,7 @@ use the editor.
 
 - Product examples use dedicated leaf routes outside the shared site shell; their media (and the homepage digital-offer thumbnails) is tracked in `src/assets/digital-preview/` next to its pointer and code imports the real file; why: each preview opens as a focused example, and the media must survive a remix or a deploy outside Lovable.
 - The homepage digital offers show one whole card per slide on phones, two on tablets and three on wide screens, never a partly visible card; why: the owner wants the packages in one precise row on every screen.
+- Reset the digital-offer carousel to its first card on mount and auto-advance only while it is visible; why: refreshing must show Link Bio before offscreen timers can reach Menu PDF.
 
 - Digital preview bodies live in route-independent components shared by leaf routes and the Nempo compatibility switch; why: preview-shell navigation must resolve the same pages as direct TanStack navigation without importing route modules.
 - `/preview` redirects to the digital services chooser, in both the TanStack index route and the Nempo compatibility switch; why: the bare address must never fall through to a generic or missing page.
