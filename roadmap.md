@@ -141,3 +141,4 @@
 - [x] Tombol Kembali di preview dilaporkan tidak terlihat; periksa dan perjelas.
 - [x] Preview Menu PDF dilaporkan tidak sesuai / tidak menampilkan halaman penuh; periksa di beranda dan di halaman preview.
 - [x] Sesuaikan halaman preview dengan ukuran layar handphone (halaman Menu PDF tampil penuh tanpa terpotong).
+- [x] Video di preview Link Bio tidak presisi di bingkainya; tombol bagikan juga perlu dibenarkan.

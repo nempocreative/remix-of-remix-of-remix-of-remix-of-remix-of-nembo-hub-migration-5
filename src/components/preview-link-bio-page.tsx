@@ -223,14 +223,14 @@ export default function LinkBioSamplePage() {
               tabIndex={-1}
               className="h-full w-full object-cover"
             />
-            <Button variant="ghost"
+            <button
               type="button"
               onClick={share}
               aria-label="Bagikan halaman ini"
-              className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full bg-background/90 text-foreground shadow-md"
+              className="absolute right-3 top-3 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-background/90 text-foreground shadow-md"
             >
               <Share2 className="h-4.5 w-4.5" aria-hidden="true" />
-            </Button>
+            </button>
           </div>
 
           <div className="-mt-10 px-5 pb-7">
