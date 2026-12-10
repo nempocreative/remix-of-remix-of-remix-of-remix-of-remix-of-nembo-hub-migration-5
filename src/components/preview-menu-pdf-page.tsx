@@ -4,17 +4,17 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { digitalOfferOrderUrl } from "@/data/home-digital-offers";
-import page1 from "@/assets/digital-preview/menu-pdf-page-1.webp.asset.json";
-import page2 from "@/assets/digital-preview/menu-pdf-page-2.webp.asset.json";
-import page3 from "@/assets/digital-preview/menu-pdf-page-3.webp.asset.json";
-import page4 from "@/assets/digital-preview/menu-pdf-page-4.webp.asset.json";
-import pdf from "@/assets/digital-preview/dapur-ambu-menu.pdf.asset.json";
+import page1 from "@/assets/digital-preview/menu-pdf-page-1.webp";
+import page2 from "@/assets/digital-preview/menu-pdf-page-2.webp";
+import page3 from "@/assets/digital-preview/menu-pdf-page-3.webp";
+import page4 from "@/assets/digital-preview/menu-pdf-page-4.webp";
+import pdf from "@/assets/digital-preview/dapur-ambu-menu.pdf";
 
 const pages = [
-  { image: page1.url, title: "Dapur Ambu · Masakan Sunda" },
-  { image: page2.url, title: "Sangu & Lauk" },
-  { image: page3.url, title: "Sayur & Sambel" },
-  { image: page4.url, title: "Jajanan & Inuman" },
+  { image: page1, title: "Dapur Ambu · Masakan Sunda" },
+  { image: page2, title: "Sangu & Lauk" },
+  { image: page3, title: "Sayur & Sambel" },
+  { image: page4, title: "Jajanan & Inuman" },
 ];
 
 
@@ -38,7 +38,7 @@ export default function MenuPdfPreview() {
         </div>
         <figure><img src={page.image} alt={`Halaman ${current + 1}: ${page.title}`} width={962} height={1360} decoding="async" className="h-auto w-full" /><figcaption className="mt-3 text-center text-xs text-pv-bronze-soft">{current + 1} / 4 · {page.title}</figcaption></figure>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button asChild variant="secondary"><a href={pdf.url} download="contoh-menu-dapur-ambu.pdf"><Download />Unduh contoh PDF</a></Button>
+          <Button asChild variant="secondary"><a href={pdf} download="contoh-menu-dapur-ambu.pdf"><Download />Unduh contoh PDF</a></Button>
           <Button asChild variant="secondary"><a href={digitalOfferOrderUrl(NEMPO_CONSULT_URL, "menu-pdf")} target="_blank" rel="noopener noreferrer">Pesan Menu PDF<ArrowUpRight /></a></Button>
         </div>
         <p className="mt-5 text-center text-xs opacity-75">Nama usaha, menu, dan harga makanan hanya contoh. Desain menu oleh Nempo.id Creative Company.</p>

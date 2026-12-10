@@ -133,3 +133,6 @@
 - [ ] Catatan arsip media di database (`media_archive`) masih memuat alamat lama untuk 19 berkas; berkas data awal dan `src/data/media-archive.json` sudah benar. Tidak memengaruhi tampilan situs.
 - [x] Paket digital: dua kartu penuh per slide di HP/tablet (tanpa kartu terpotong), kartu ketiga di slide berikutnya.
 - [x] Tombol Putar/Jeda di carousel paket digital dihapus; titik penanda tetap menghentikan pergeseran otomatis.
+- [x] Paket digital: satu kartu penuh per slide di HP, dua di tablet, tiga di layar lebar (pilihan pemilik).
+- [x] Menu PDF: Rp250.000 untuk 3 lembar, lembar tambahan Rp100.000 (pilihan pemilik).
+- [x] Tanam media layanan digital beranda + halaman preview ke dalam repo (berkas asli di samping pointer, kode memakai berkas asli) supaya tidak hilang saat di-remix.

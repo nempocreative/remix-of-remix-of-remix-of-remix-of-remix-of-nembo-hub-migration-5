@@ -35,6 +35,7 @@ use the editor.
 - Render the existing Crew carousel in the community page, with an explicit community leaf route mounting NempoShell; why: preserve member photos and interactions while keeping the homepage free of the Crew section and giving the community its own metadata.
 - Keep the three homepage digital offers and order-message pricing in browser-safe data, rendered directly after the company introduction; why: the homepage promotes priced products without duplicating the navigation grid.
 
-- Product examples use dedicated leaf routes outside the shared site shell and immutable media pointers; why: each preview opens as a focused example without downloading its full media on the homepage.
+- Product examples use dedicated leaf routes outside the shared site shell; their media (and the homepage digital-offer thumbnails) is tracked in `src/assets/digital-preview/` next to its pointer and code imports the real file; why: each preview opens as a focused example, and the media must survive a remix or a deploy outside Lovable.
+- The homepage digital offers show one whole card per slide on phones, two on tablets and three on wide screens, never a partly visible card; why: the owner wants the packages in one precise row on every screen.
 
 - Digital preview bodies live in route-independent components shared by leaf routes and the Nempo compatibility switch; why: preview-shell navigation must resolve the same pages as direct TanStack navigation without importing route modules.

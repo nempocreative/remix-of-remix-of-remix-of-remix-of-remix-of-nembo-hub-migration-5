@@ -15,8 +15,8 @@ export const HOME_DIGITAL_OFFERS = [
   },
   {
     id: "menu-pdf", title: "Menu PDF", label: "Menu rapi, siap dibagikan",
-    description: "Menu empat halaman dengan sampul, daftar makanan, dan minuman seperti Dapur Ambu.",
-    price: 99_000, billing: "sekali buat · mulai dari", preview: "/preview/menu-pdf", items: ["Sampul & identitas usaha", "Menu makanan & minuman", "Daftar harga · 4 halaman", "File PDF untuk diunduh"],
+    description: "Menu berdesain dengan sampul, daftar makanan, dan minuman seperti Dapur Ambu.",
+    price: 250_000, sheets: 3, extraSheetPrice: 100_000, billing: "sekali buat · 3 lembar", preview: "/preview/menu-pdf", items: ["Sampul & identitas usaha", "Menu makanan & minuman", "Paket 3 lembar · siap cetak", "File PDF untuk diunduh"],
   },
 ] as const;
 

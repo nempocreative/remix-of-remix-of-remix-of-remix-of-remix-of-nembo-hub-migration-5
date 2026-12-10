@@ -17,11 +17,11 @@ describe("homepage digital offer pricing", () => {
     expect(new URL(digitalOfferOrderUrl("https://wa.me/628123456789", "menu-digital", "annual")).searchParams.get("text")).toBe("Halo Nempo, saya tertarik Menu Digital. Harga Rp590.000 per tahun.");
   });
   it("keeps Menu PDF one-time when annual billing is selected", () => {
-    expect(digitalOfferQuote("menu-pdf", "annual")).toEqual({ price: 99_000, billing: "sekali buat · mulai dari", saving: 0 });
+    expect(digitalOfferQuote("menu-pdf", "annual")).toEqual({ price: 250_000, billing: "sekali buat · 3 lembar", saving: 0 });
   });
-  it("quotes the recommended PDF starting price as a one-time fee", () => {
-    expect(HOME_DIGITAL_OFFERS.find((offer) => offer.id === "menu-pdf")).toMatchObject({ price: 99_000, billing: "sekali buat · mulai dari" });
+  it("sells Menu PDF at Rp250.000 for 3 sheets, Rp100.000 per extra sheet", () => {
+    expect(HOME_DIGITAL_OFFERS.find((offer) => offer.id === "menu-pdf")).toMatchObject({ price: 250_000, sheets: 3, extraSheetPrice: 100_000, billing: "sekali buat · 3 lembar" });
     const url = new URL(digitalOfferOrderUrl("https://wa.me/628123456789", "menu-pdf"));
-    expect(url.searchParams.get("text")).toBe("Halo Nempo, saya tertarik Menu PDF. Harga Rp99.000 sekali buat · mulai dari.");
+    expect(url.searchParams.get("text")).toBe("Halo Nempo, saya tertarik Menu PDF. Harga Rp250.000 sekali buat · 3 lembar.");
   });
 });
