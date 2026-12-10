@@ -10,11 +10,7 @@ SET search_path = public, extensions;
 DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_type t JOIN pg_namespace n ON n.oid = t.typnamespace WHERE n.nspname = 'public' AND t.typname = 'app_role') THEN CREATE TYPE public."app_role" AS ENUM ('admin'); END IF; END $$;
 ALTER TYPE public."app_role" ADD VALUE IF NOT EXISTS 'admin';
 
--- 2. Tables (49)
-CREATE TABLE IF NOT EXISTS public."_seed_loader" (
-  "id" integer DEFAULT nextval('_seed_loader_id_seq'::regclass) NOT NULL,
-  "body" text NOT NULL
-);
+-- 2. Tables (48)
 CREATE TABLE IF NOT EXISTS public."admin_allowlist" (
   "created_at" timestamp with time zone DEFAULT now() NOT NULL,
   "email" text NOT NULL,
@@ -584,8 +580,6 @@ CREATE TABLE IF NOT EXISTS public."yearbook_photo_submissions" (
 );
 
 -- 3. Columns missing from tables that already existed
-ALTER TABLE public."_seed_loader" ADD COLUMN IF NOT EXISTS "id" integer DEFAULT nextval('_seed_loader_id_seq'::regclass) NOT NULL;
-ALTER TABLE public."_seed_loader" ADD COLUMN IF NOT EXISTS "body" text;
 ALTER TABLE public."admin_allowlist" ADD COLUMN IF NOT EXISTS "created_at" timestamp with time zone DEFAULT now() NOT NULL;
 ALTER TABLE public."admin_allowlist" ADD COLUMN IF NOT EXISTS "email" text;
 ALTER TABLE public."admin_allowlist" ADD COLUMN IF NOT EXISTS "note" text;
@@ -1058,8 +1052,7 @@ ALTER TABLE public."yearbook_photo_submissions" ADD COLUMN IF NOT EXISTS "sender
 ALTER TABLE public."yearbook_photo_submissions" ADD COLUMN IF NOT EXISTS "status" text DEFAULT 'pending'::text NOT NULL;
 ALTER TABLE public."yearbook_photo_submissions" ADD COLUMN IF NOT EXISTS "storage_path" text;
 
--- 4. Keys and checks (67)
-DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = '_seed_loader_pkey' AND conrelid = 'public."_seed_loader"'::regclass) THEN ALTER TABLE public."_seed_loader" ADD CONSTRAINT "_seed_loader_pkey" PRIMARY KEY (id); END IF; END $$;
+-- 4. Keys and checks (66)
 DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'admin_allowlist_pkey' AND conrelid = 'public."admin_allowlist"'::regclass) THEN ALTER TABLE public."admin_allowlist" ADD CONSTRAINT "admin_allowlist_pkey" PRIMARY KEY (email); END IF; END $$;
 DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'banners_pkey' AND conrelid = 'public."banners"'::regclass) THEN ALTER TABLE public."banners" ADD CONSTRAINT "banners_pkey" PRIMARY KEY (id); END IF; END $$;
 DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'berita_pkey' AND conrelid = 'public."berita"'::regclass) THEN ALTER TABLE public."berita" ADD CONSTRAINT "berita_pkey" PRIMARY KEY (id); END IF; END $$;
@@ -1370,7 +1363,6 @@ DROP TRIGGER IF EXISTS "on_auth_user_confirmed_grant_admin" ON auth."users";
 CREATE TRIGGER on_auth_user_confirmed_grant_admin AFTER INSERT OR UPDATE OF email_confirmed_at ON auth.users FOR EACH ROW EXECUTE FUNCTION grant_allowlisted_admin();
 
 -- 8. Row-level security and access rules
-ALTER TABLE public."_seed_loader" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."admin_allowlist" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."banners" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."berita" ENABLE ROW LEVEL SECURITY;
@@ -1650,7 +1642,6 @@ CREATE POLICY "Team members manage team documents" ON storage."objects" AS PERMI
 
 -- 9. Table permissions: only what an access rule can use; tables without a rule stay server-only
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
-GRANT ALL ON TABLE public."_seed_loader" TO service_role;
 GRANT ALL ON TABLE public."admin_allowlist" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."admin_allowlist" TO authenticated;
 GRANT ALL ON TABLE public."banners" TO service_role;

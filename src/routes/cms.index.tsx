@@ -13,6 +13,7 @@ export const Route = createFileRoute("/cms/")({
       { property: "og:description", content: "Nempo.id CMS — bagian dari Nempo.id Creative Company." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
   component: () => <AppShell app={Entry} />,

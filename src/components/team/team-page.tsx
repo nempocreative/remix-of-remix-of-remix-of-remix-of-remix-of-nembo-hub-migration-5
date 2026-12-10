@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useRouter } from '@tanstack/react-router';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, KeyRound, LoaderCircle, LogOut, ShieldCheck, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, KeyRound, LoaderCircle, LogOut, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { teamLoginAddress } from '@/lib/team-login';
@@ -96,10 +96,6 @@ export default function TeamPage() {
         <Button variant="outline" disabled={busy} onClick={signOut} className="mt-6 h-12"><LogOut />Keluar</Button>
         {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
       </> : <>
-        <nav aria-label="Pilih portal masuk" className="mb-6 grid grid-cols-2 gap-1.5 rounded-lg border border-border bg-secondary/50 p-1">
-          <span aria-current="page" className="flex h-10 items-center justify-center gap-2 rounded-md bg-background text-xs font-semibold text-foreground shadow-sm"><Users size={15} />Nempo Team</span>
-          <Link to="/admin" className="flex h-10 items-center justify-center gap-2 rounded-md text-xs font-semibold text-muted-foreground transition-colors hover:bg-background/70 hover:text-foreground"><ShieldCheck size={15} />Nempo Admin</Link>
-        </nav>
         <form onSubmit={submit} className="space-y-5">
           <div><label htmlFor="team-password" className="mb-2 block text-sm font-semibold">Password</label><div className="relative"><input id="team-password" className="team-input pr-12" type={visible ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required placeholder="Masukkan password" /><Button type="button" variant="ghost" size="icon" title={visible ? 'Sembunyikan password' : 'Tampilkan password'} aria-label={visible ? 'Sembunyikan password' : 'Tampilkan password'} onClick={() => setVisible(value => !value)} className="absolute right-2 top-2 text-muted-foreground">{visible ? <EyeOff /> : <Eye />}</Button></div></div>
           {error && <p role="alert" className="rounded-md border border-destructive/25 bg-destructive/5 px-3 py-3 text-sm text-destructive">{error}</p>}

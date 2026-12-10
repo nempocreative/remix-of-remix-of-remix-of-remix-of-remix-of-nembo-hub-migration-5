@@ -3,10 +3,10 @@
 ## Migrasi ke proyek ini (2026-12-10)
 - [x] Kode, media ter-track, dan pustaka disalin dari GitHub; build OK; beranda, portofolio, event, Raksa Bumi, CMS terbuka tanpa error.
 - [x] Lovable Cloud aktif: 48 tabel, 12 fungsi, aturan akses, 4 folder berkas privat; isi awal bawaan dimuat.
-- [ ] 40 media halaman contoh (Link Bio, Menu Digital, Menu PDF) hanya ada di penyimpanan proyek lama; menunggu berkas asli dari pemilik.
+- [x] 40 media halaman contoh diunggah ulang dari repo foto yang diberikan pemilik (lihat bagian "Setelah migrasi").
 - [ ] Data live proyek lama (pendaftaran, kiriman formulir, perubahan CMS, unggahan; tanpa GGS, web GGS sudah dihapus pemilik) dan akun pengguna; menunggu ekspor dari pemilik.
-- [ ] Pisahkan admin CMS dari situs publik; menunggu pilihan cara dari pemilik.
-- [ ] Sebutan GGS Beauty yang tersisa (mitra, portofolio Grand Opening, contoh klien, sisa gaya/tabel kosong); menunggu keputusan pemilik.
+- [x] Admin CMS disembunyikan dari situs publik (pilihan pemilik: tetap satu proyek, tanpa tautan dari situs).
+- [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 - [ ] Akun admin dan tim belum dibuat di proyek ini; alur masuk admin/tim belum diuji.
 
 ## Current requests
@@ -123,3 +123,9 @@
 - [x] Audited 38 public routes on preview and www.nempogarut.com, plus loaded-state rechecks, main admin/team sign-ins, and every GGS data menu. Preview pages and workspaces open without runtime errors; password gates are intentional. The live site still runs the old deployment and shows the removed GGS warning until redeploy. Content tables remain intentionally empty, while bundled GGS services/schedules are visible.
 
 - [x] Hapus seluruh web GGS (halaman, admin, foto, server, data). Tabel GGS kosong masih ada, ditandai tidak dipakai.
+
+## Setelah migrasi (Des 2026)
+- [x] Admin CMS disembunyikan: tautan "Nempo Admin" dihapus dari halaman login tim; admin hanya dibuka lewat alamat `/admin` (dan `/cms` lama), keduanya tidak diindeks mesin pencari.
+- [x] 40 media contoh (Link Bio, Menu Digital, Menu PDF) diunggah ulang dari repo `nasution-migration-4`; PDF contoh Dapur Ambu memakai berkas `contoh-buku-menu-sunda.pdf` (isi sama, ukuran berkas berbeda).
+- [x] Sisa teknis GGS: gaya tak terpakai dihapus; tiga tabel GGS kosong ditandai DEPRECATED (penghapusan tabel diblokir izin proyek). Mitra/portofolio GGS Beauty tetap tampil atas pilihan pemilik.
+- [ ] "Paket digital usahamu" di beranda: jadikan carousel otomatis satu baris seperti bagian lain, rapi/presisi di semua ukuran layar.

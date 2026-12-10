@@ -150,51 +150,6 @@
 @keyframes yb-story-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .yb-story-preview, .yb-story-image { animation: none; transition: none; transform: none; } }
 
-/* GGS open slide: shared brand palette, separate from other feeds. */
-.ggl-root {
-  --ggl-ink: #4a0e33;
-  --ggl-primary: #a51d5d;
-  --ggl-paper: #fff5fa;
-  --ggl-line: #dbaabe;
-  --ggl-photo-shade: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--ggl-paper) 88%, transparent) 61%, var(--ggl-paper) 75%);
-}
-/* GGS Feed slide 20 (3:4): feed version of the story cover, same palette. */
-.ggk-root {
-  --ggk-ink: #3d0b2a;
-  --ggk-light: #fff5fa;
-  --ggk-accent: #ffc9df;
-  --ggk-shade: linear-gradient(180deg, color-mix(in srgb, var(--ggk-light) 78%, transparent) 0%, color-mix(in srgb, var(--ggk-light) 40%, transparent) 9%, transparent 17%, transparent 52%, color-mix(in srgb, var(--ggk-ink) 62%, transparent) 70%, color-mix(in srgb, var(--ggk-ink) 88%, transparent) 88%, var(--ggk-ink) 100%);
-}
-/* GGS Feed slide 21 (3:4 video): nail art card deck palette. */
-.ggn-root {
-  --ggn-ink: #3d0b2a;
-  --ggn-ink-soft: #7a3a5c;
-  --ggn-accent: #c2457f;
-  --ggn-paper: #fff5fa;
-  --ggn-card: #ffffff;
-  --ggn-bg: linear-gradient(180deg, #fff7fb 0%, #fbe3ee 55%, #f5cfe0 100%);
-  --ggn-glow: radial-gradient(circle at 50% 66%, color-mix(in srgb, #ffffff 85%, transparent) 0%, transparent 46%);
-  --ggn-card-shadow: 0 2.4cqw 6cqw color-mix(in srgb, #7a1f4f 26%, transparent), 0 .4cqw 1.2cqw color-mix(in srgb, #7a1f4f 14%, transparent);
-  --ggn-sheen: linear-gradient(105deg, transparent 30%, color-mix(in srgb, #ffffff 55%, transparent) 50%, transparent 70%);
-}
-/* GGS Story cover (reels 9:16): brand palette for the cover slide. */
-.ggc-root {
-  --ggc-ink: #3d0b2a;
-  --ggc-light: #fff5fa;
-  --ggc-accent: #ffc9df;
-  --ggc-top-shade: linear-gradient(180deg, color-mix(in srgb, var(--ggc-ink) 62%, transparent) 0%, transparent 16%);
-  --ggc-bottom-shade: linear-gradient(180deg, transparent 66%, color-mix(in srgb, var(--ggc-ink) 66%, transparent) 78%, color-mix(in srgb, var(--ggc-ink) 88%, transparent) 100%);
-  --ggc-centered-shade: linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--ggc-ink) 66%, transparent) 72%, color-mix(in srgb, var(--ggc-ink) 84%, transparent) 86%, color-mix(in srgb, var(--ggc-ink) 92%, transparent) 100%);
-}
-.ggo-root {
-  --ggo-ink: #4a0e33;
-  --ggo-pink: #c2186b;
-  --ggo-paper: #fff5fa;
-  --ggo-accent: #ffb9d8;
-  --ggo-shade: linear-gradient(180deg, color-mix(in srgb, var(--ggo-paper) 95%, transparent) 0%, color-mix(in srgb, var(--ggo-paper) 90%, transparent) 24%, transparent 39%, transparent 64%, color-mix(in srgb, var(--ggo-ink) 85%, transparent) 83%, var(--ggo-ink) 100%);
-  --ggo-title-fill: linear-gradient(110deg, var(--ggo-pink) 25%, var(--ggo-accent) 48%, var(--ggo-pink) 70%);
-}
-
 .bracelet-display {
   position: relative;
   --bracelet-band: #101d37;
@@ -2868,26 +2823,6 @@ html, body, #root {
 .psg-deck:fullscreen .psg-stage, .psg-deck-penuh .psg-stage { margin: 0 auto; max-width: none; flex: none; }
 .psg-deck:fullscreen, .psg-deck-penuh { background: #000 !important; z-index: 2147483000; width: 100vw; height: 100dvh; min-height: 0 !important; overflow: hidden; justify-content: center; }
 .psg-deck:fullscreen .psg-stage, .psg-deck-penuh .psg-stage { width: min(100vw, calc(100dvh * 16 / 9)) !important; height: auto; aspect-ratio: 16 / 9; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
-
-/* GGS admin-only layout safeguards, including content rendered in dialogs. */
-[data-studio="pria"] { --primary: 0 0% 7%; --primary-foreground: 0 0% 100%; }
-[data-studio="wanita"] { --primary: 332 78% 48%; --primary-foreground: 0 0% 100%; }
-.ggs-admin-panel { --ggs-panel: var(--card); --ggs-panel-ink: var(--card-foreground); }
-[data-studio] main { container-type: inline-size; }
-[data-studio] main :is(section, form, label, dl, dd) { min-width: 0; }
-[data-studio] main :is(h1, h2, h3, p, dt, dd) { overflow-wrap: anywhere; }
-[data-studio] main :is(input, select, textarea) { max-width: 100%; min-width: 0; }
-[data-studio] main button { max-width: 100%; }
-[data-studio] main button:not([role="tab"]):not(.group) { white-space: normal; }
-.ggs-employee-editor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-.ggs-employee-editor > details { min-width: 0; }
-.ggs-employee-editor summary { list-style: none; cursor: pointer; }
-.ggs-employee-editor summary::-webkit-details-marker { display: none; }
-@container (min-width: 850px) { .ggs-employee-editor { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container (max-width: 580px) {
-  [data-testid="kasir-riwayat"] > li { grid-template-columns: minmax(0, 1fr); }
-  [data-testid="kasir-preview-bill"] > div { grid-template-columns: minmax(0, 1fr); }
-}
 
 /* Dedicated product examples keep their original cafe and restaurant identities. */
 @theme inline {
