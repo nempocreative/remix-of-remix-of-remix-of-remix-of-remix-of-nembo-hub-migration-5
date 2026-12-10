@@ -5,11 +5,16 @@ import { Link } from "@tanstack/react-router";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { HOME_DIGITAL_OFFERS, digitalOfferOrderUrl, digitalOfferQuote, type DigitalBilling } from "@/data/home-digital-offers";
 import { useEffect, useRef, useState } from "react";
-import bioCover from "@/assets/digital-preview/linkbio-cup-poster.webp";
-import bioLogo from "@/assets/digital-preview/linkbio-logo-kopi-karsa.webp";
-import menuFood from "@/assets/digital-preview/bukumenu-float-promo-salmon.webp";
-import menuLogo from "@/assets/digital-preview/bukumenu-logo.webp";
-import pdfCover from "@/assets/digital-preview/menu-pdf-cover.webp";
+import cardLinkBio from "@/assets/digital-preview/preview-card-link-bio.webp";
+import cardMenuDigital from "@/assets/digital-preview/preview-card-menu-digital.webp";
+import cardMenuPdf from "@/assets/digital-preview/preview-card-menu-pdf.webp";
+
+// A phone-width screenshot of each example page, shown as the card picture.
+const OFFER_CARD_SHOTS = {
+  "link-bio": cardLinkBio,
+  "menu-digital": cardMenuDigital,
+  "menu-pdf": cardMenuPdf,
+} as const;
 
 export function NempoServicesSection() {
   const [period, setPeriod] = useState<DigitalBilling>("monthly");
@@ -99,33 +104,23 @@ export function NempoServicesSection() {
               <span aria-hidden="true" className="nempo-offer-ring" />
               <h3 className="text-xl font-extrabold leading-tight text-foreground"><Link to={offer.preview} className="transition-colors hover:text-primary">{offer.title}</Link></h3>
               <p className="mt-1 min-h-4 text-xs font-semibold text-primary">{offer.label}</p>
-              <Link to={offer.preview} aria-label={`Lihat preview ${offer.title}`} className={`nempo-offer-preview -mx-4 mt-3 block overflow-hidden sm:-mx-5 ${offer.id === "link-bio" ? "nempo-offer-preview-bio" : offer.id === "menu-digital" ? "nempo-offer-preview-menu" : "nempo-offer-preview-pdf"}`}>
-                {offer.id === "link-bio" ? (
-                  <div className="relative h-full">
-                    <img src={bioCover} alt="Cuplikan Link Bio Kopi Karsa" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-                    <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-card/95 px-3 py-1.5"><img src={bioLogo} alt="" className="h-7 w-7 rounded-full object-cover" /><div className="min-w-0"><p className="text-xs font-bold">Kopi Karsa</p><p className="text-[10px] text-muted-foreground">Profil · Menu · WhatsApp</p></div><ArrowUpRight aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-primary" /></div>
-                  </div>
-                ) : offer.id === "menu-digital" ? (
-                  <div className="relative h-full"><img src={menuFood} alt="Cuplikan menu Salmon Lovers Sushi Nami" loading="lazy" className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-card/95 px-3 py-1.5 text-card-foreground"><img src={menuLogo} alt="" className="h-7 w-7 rounded-full object-cover" /><div className="min-w-0"><p className="text-xs font-bold">Sushi Nami</p><p className="text-[10px] text-muted-foreground">Promo · Menu · Bundling</p></div><ArrowUpRight aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-primary" /></div></div>
-                ) : (
-                  <div className="relative h-full">
-                    <img src={pdfCover} alt="Menu masakan Sunda Dapur Ambu" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[center_60%]" />
-                    <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-card/95 px-3 py-1.5 text-card-foreground"><img src={pdfCover} alt="" className="h-8 w-8 rounded-full object-cover object-[center_60%]" /><div className="min-w-0"><p className="text-xs font-bold">Dapur Ambu</p><p className="text-[10px] text-muted-foreground">Masakan Sunda · Menu PDF</p></div><ArrowUpRight aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-primary" /></div>
-                  </div>
-                )}
-              </Link>
-              <p className="mt-2 min-h-12 text-xs leading-relaxed text-muted-foreground">{offer.description}</p>
-              <div className="my-3 border-y border-border py-2.5">
-                <p className="text-2xl font-extrabold leading-tight text-foreground">{quote.price === null ? "Konsultasi harga" : `Rp${quote.price.toLocaleString("id-ID")}`}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{quote.billing}</p>
-                <p className="mt-2 min-h-4 text-xs font-semibold text-primary">{quote.saving > 0 ? `Hemat Rp${quote.saving.toLocaleString("id-ID")} · dibayar setahun` : "annualPrice" in offer ? `Atau Rp${offer.annualPrice.toLocaleString("id-ID")}/tahun` : `Tambah lembar Rp${offer.extraSheetPrice.toLocaleString("id-ID")}/lembar`}</p>
+              <div className="mt-3 flex items-center gap-3">
+                <Link to={offer.preview} aria-label={`Lihat preview ${offer.title}`} className="shrink-0 rounded-xl border border-border bg-muted/40 p-1 shadow-sm">
+                  <img src={OFFER_CARD_SHOTS[offer.id]} alt={`Tampilan ${offer.title} di HP`} loading="lazy" decoding="async" className="h-[112px] w-[72px] rounded-lg object-cover object-top" />
+                </Link>
+                <p className="flex-1 text-xs leading-relaxed text-muted-foreground">{offer.description}</p>
               </div>
-              <p className="mb-1.5 text-xs font-bold text-foreground">Dapat apa saja?</p>
-              <ul className="mb-3 flex-1 space-y-1">
+              <div className="my-2.5 border-y border-border py-2">
+                <p className="text-2xl font-extrabold leading-tight text-foreground">{quote.price === null ? "Konsultasi harga" : `Rp${quote.price.toLocaleString("id-ID")}`}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{quote.billing}</p>
+                <p className="mt-1 min-h-4 text-xs font-semibold text-primary">{quote.saving > 0 ? `Hemat Rp${quote.saving.toLocaleString("id-ID")} · dibayar setahun` : "annualPrice" in offer ? `Atau Rp${offer.annualPrice.toLocaleString("id-ID")}/tahun` : `Tambah lembar Rp${offer.extraSheetPrice.toLocaleString("id-ID")}/lembar`}</p>
+              </div>
+              <p className="mb-1 text-xs font-bold text-foreground">Dapat apa saja?</p>
+              <ul className="mb-2.5 flex-1 space-y-0.5">
                 {offer.items.map((item) => <li key={item} className="flex items-start gap-2 text-xs"><Check aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" /><span>{item}</span></li>)}
               </ul>
               <Button asChild className="w-full"><a href={digitalOfferOrderUrl(NEMPO_CONSULT_URL, offer.id, period)} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />Pesan {offer.title}<ArrowUpRight aria-hidden="true" /></a></Button>
-              <Button asChild variant="ghost" className="mt-1 w-full text-primary"><Link to={offer.preview} aria-label={`Buka preview ${offer.title}`}><Eye aria-hidden="true" />Lihat Preview</Link></Button>
+              <Button asChild size="sm" variant="ghost" className="mt-1 w-full text-primary"><Link to={offer.preview} aria-label={`Buka preview ${offer.title}`}><Eye aria-hidden="true" />Lihat Preview</Link></Button>
             </article>
           );
         })}

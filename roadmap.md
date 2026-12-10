@@ -150,6 +150,7 @@
 - [x] Preview Menu PDF: semua halaman berurutan ke bawah (digulir), tanpa tab angka.
 - [x] Sesuaikan preview Menu Digital: tombol pesan terbaca, tab bab mengikuti posisi gulir.
 - [x] Hapus teks keterangan "Nama usaha, menu, dan harga makanan hanya contoh…" dari preview Menu PDF.
+- [x] Kotak Paket Digital Usahamu dipadatkan lagi: kartu HP 575px -> 493px (bagian 798px -> 716px); gambar preview yang pipih diganti potret halaman contoh selebar layar HP di samping keterangan, dan ketiganya dicatat di arsip media (64 berkas).
 - [x] Kotak Paket Digital Usahamu dipadatkan: tinggi bagian di HP 1029px -> 798px, kartu 575px, teks tetap terbaca dan harga/tombol sejajar di tiga kartu.
 - [x] Tambahkan file preview ke arsip cadangan media: 61 berkas tercatat (termasuk 42 media preview) di `src/data/media-archive.json`, seed pemulihan, dan tabel `media_archive`.
 - [ ] Snapshot struktur database tidak lagi menampilkan trigger `on_auth_user_confirmed_grant_admin` (pemberian peran admin otomatis); belum dipastikan apakah trigger hilang di proyek ini atau hanya tak terlihat oleh sesi sandbox. Periksa saat membuat akun admin.

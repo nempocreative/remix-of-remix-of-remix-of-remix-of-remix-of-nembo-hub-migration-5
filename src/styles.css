@@ -2983,9 +2983,6 @@ html, body, #root {
 .home-section-service-directory {
   --offer-light: oklch(0.76 0.14 225);
   --offer-shadow: 0 10px 30px -24px color-mix(in oklab, var(--color-primary) 55%, transparent);
-  --offer-menu-ink: oklch(0.16 0.01 30);
-  --offer-menu-paper: oklch(0.97 0.015 85);
-  --offer-pdf-surface: oklch(0.95 0.01 245);
 }
 .nempo-offer-frame { position: relative; isolation: isolate; border: 1px solid var(--color-border); box-shadow: var(--offer-shadow); }
 .nempo-offer-frame > :not(.nempo-offer-ring) { position: relative; z-index: 1; }
@@ -2996,14 +2993,10 @@ html, body, #root {
 .nempo-offer-frame[data-offer="menu-digital"] { --offer-light: oklch(0.76 0.15 175); --color-primary: oklch(0.47 0.11 175); }
 .nempo-offer-frame[data-offer="menu-pdf"] { --offer-light: oklch(0.8 0.15 80); --color-primary: oklch(0.48 0.1 80); }
 .nempo-offer-featured .nempo-offer-ring::before { animation-delay: -2s; }
-.nempo-offer-preview { height: 118px; }
-@media (min-width: 640px) { .nempo-offer-preview { height: 148px; } }
-.nempo-offer-preview-menu { background: var(--offer-menu-ink); color: var(--offer-menu-paper); }
-.nempo-offer-preview-pdf { background: var(--offer-pdf-surface); }
 @media (prefers-reduced-motion: no-preference) { .nempo-offer-ring::before { animation: nempoOfferTurn 7s linear infinite; } }
 @keyframes nempoOfferTurn { to { transform: translate(-50%, -50%) rotate(360deg); } }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) { .nempo-offer-ring { display: none; } }
-.home-section-service-directory :is(.text-primary, .nempo-offer-preview-bio .text-primary) { color: var(--color-primary); }
+.home-section-service-directory .text-primary { color: var(--color-primary); }
 .home-section-service-directory :is(h2, h3, .text-foreground) { color: var(--color-foreground); }
 .home-section-service-directory .text-muted-foreground { color: var(--color-muted-foreground); }
 .home-section-service-directory .bg-primary { background-color: var(--color-primary); color: var(--color-primary-foreground); }

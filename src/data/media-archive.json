@@ -547,5 +547,32 @@
     "size": 38312,
     "content_type": "image/webp",
     "sha256": "4588e3e5a5009f9d53d32172d79f3375fdc11d06245a1d1cb0b94f40ab1174b0"
+  },
+  {
+    "pointer": "src/assets/digital-preview/preview-card-link-bio.webp.asset.json",
+    "filename": "preview-card-link-bio.webp",
+    "source_url": "/__l5e/assets-v1/980837df-ca89-49c1-ab1b-bb10fbe4050f/preview-card-link-bio.webp",
+    "url": "/__l5e/assets-v1/980837df-ca89-49c1-ab1b-bb10fbe4050f/preview-card-link-bio.webp",
+    "size": 17384,
+    "content_type": "image/webp",
+    "sha256": "bc691c526d7e73b874dccf7c7adb235ae398469a2d797f6bbc210919b883ad4b"
+  },
+  {
+    "pointer": "src/assets/digital-preview/preview-card-menu-digital.webp.asset.json",
+    "filename": "preview-card-menu-digital.webp",
+    "source_url": "/__l5e/assets-v1/806df31b-1ff1-4626-a1e6-83d1faf2752e/preview-card-menu-digital.webp",
+    "url": "/__l5e/assets-v1/806df31b-1ff1-4626-a1e6-83d1faf2752e/preview-card-menu-digital.webp",
+    "size": 26236,
+    "content_type": "image/webp",
+    "sha256": "5090f2fcf22772a332c4259bcf10d43434e4fb6f7bd9a231cc19ad405b06b711"
+  },
+  {
+    "pointer": "src/assets/digital-preview/preview-card-menu-pdf.webp.asset.json",
+    "filename": "preview-card-menu-pdf.webp",
+    "source_url": "/__l5e/assets-v1/b9eccd57-942a-443e-bd97-e16e06d40d7b/preview-card-menu-pdf.webp",
+    "url": "/__l5e/assets-v1/b9eccd57-942a-443e-bd97-e16e06d40d7b/preview-card-menu-pdf.webp",
+    "size": 26416,
+    "content_type": "image/webp",
+    "sha256": "eceb039b2e34d4fdc60c8e598d630a6b8363b0d141b269b7518014b5efdeaeb0"
   }
 ]
