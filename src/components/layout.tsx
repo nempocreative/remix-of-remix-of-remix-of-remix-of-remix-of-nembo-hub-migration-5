@@ -1227,24 +1227,39 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
 
         {/* ── Rusa bercinta: sepasang rusa hiasan saling menukar hati ── */}
         {tampilkanRusa(location) && (
-          <button
-            type="button"
-            onClick={() => setDeerLove(!rusaBercinta)}
-            aria-pressed={rusaBercinta}
-            className={`mb-2 mr-3 flex items-center gap-2 rounded-full border px-3 py-1.5 shadow-lg transition-all duration-300 ${
-              rusaBercinta
-                ? "border-rose-300 bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-rose-500/40"
-                : "border-border bg-card/95 text-foreground hover:border-rose-300"
-            }`}
+          <div
+            className="mb-2 flex items-center transition-transform duration-500 ease-in-out"
+            style={{ transform: csVisible || csOpen ? "translateX(0)" : "translateX(calc(100% - 20px))" }}
           >
-            <Heart className="h-4 w-4 shrink-0" fill={rusaBercinta ? "currentColor" : "none"} strokeWidth={2} />
-            <span className="text-left leading-none">
-              <span className="block whitespace-nowrap text-[11px] font-extrabold tracking-wide">Rusa Bercinta</span>
-              <span className={`mt-0.5 block whitespace-nowrap text-[9px] font-bold ${rusaBercinta ? "text-white/85" : "text-muted-foreground"}`}>
-                {rusaBercinta ? "hati sedang bersemi" : "sentuh untuk bersemi"}
+            {!csVisible && !csOpen && (
+              <div
+                onClick={() => setCsVisible(true)}
+                role="button"
+                aria-label="Tampilkan tombol Rusa Bercinta"
+                className="flex h-10 w-5 shrink-0 cursor-pointer items-center justify-center rounded-l-xl bg-gradient-to-br from-rose-500 to-pink-500"
+              >
+                <ChevronLeft className="h-3.5 w-3.5 text-white" />
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={() => { setDeerLove(!rusaBercinta); setCsVisible(true); }}
+              aria-pressed={rusaBercinta}
+              className={`flex h-10 items-center gap-2 rounded-l-[20px] border border-r-0 pl-3 pr-4 shadow-lg transition-colors duration-300 ${
+                rusaBercinta
+                  ? "border-rose-300 bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-rose-500/40"
+                  : "border-border bg-card/95 text-foreground hover:border-rose-300"
+              }`}
+            >
+              <Heart className="h-4 w-4 shrink-0" fill={rusaBercinta ? "currentColor" : "none"} strokeWidth={2} />
+              <span className="text-left leading-none">
+                <span className="block whitespace-nowrap text-[11px] font-extrabold tracking-wide">Rusa Bercinta</span>
+                <span className={`mt-0.5 block whitespace-nowrap text-[9px] font-bold ${rusaBercinta ? "text-white/85" : "text-muted-foreground"}`}>
+                  {rusaBercinta ? "hati sedang bersemi" : "sentuh untuk bersemi"}
+                </span>
               </span>
-            </span>
-          </button>
+            </button>
+          </div>
         )}
 
         {/* Toggle button — slides in/out from right */}
