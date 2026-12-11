@@ -116,7 +116,7 @@ export function NempoServicesSection() {
                 <Link to={offer.preview} aria-label={`Lihat preview ${offer.title}`} className="block rounded-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   <span className="relative block rounded-[16px] border border-foreground/75 bg-foreground p-[3px] shadow-sm">
                     <span className="block aspect-[9/16] overflow-hidden rounded-[13px]">
-                      <img src={OFFER_CARD_SHOTS[offer.id]} alt={`Tampilan ${offer.title} di HP`} loading="lazy" decoding="async" className="h-[109%] w-full object-cover object-top" />
+                      <img src={OFFER_CARD_SHOTS[offer.id]} alt={`Tampilan ${offer.title} di HP`} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
                     </span>
                     <span aria-hidden="true" className="absolute left-1/2 top-[7px] h-[3px] w-6 -translate-x-1/2 rounded-full bg-background/75" />
                     <span aria-hidden="true" className="absolute bottom-[4px] left-1/2 h-[2px] w-7 -translate-x-1/2 rounded-full bg-background/55" />

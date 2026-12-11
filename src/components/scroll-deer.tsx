@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { isDeerLove, subscribeDeerLove } from "@/lib/deer-love";
 import { approach, bolehBertengger, deerGroundTarget, deerSpotX, faceToward, hopPose, hopStep, jepitSeretan, parkirBerlaku, partnerSpotX, rapikanJangkar, type DeerAnchor, type DeerSpot } from "@/lib/scroll-deer-path";
 
 /** Calon pijakan di halaman selain Beranda. */
@@ -277,6 +278,14 @@ function ScrollDeerRunner() {
   const betinaRefs = useRusaRefs();
   const hatiRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(68);
+  const [bercinta, setBercinta] = useState(isDeerLove);
+
+  // Sakelar "rusa bercinta" hidup di bilah Nempo Buddy (src/lib/deer-love.ts).
+  useEffect(() => subscribeDeerLove(setBercinta), []);
+
+  useEffect(() => {
+    hatiRef.current?.toggleAttribute("data-bercinta", bercinta);
+  }, [bercinta]);
 
   useEffect(() => {
     const jr = jantanRefs;

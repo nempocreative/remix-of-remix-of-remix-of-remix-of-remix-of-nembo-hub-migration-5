@@ -8,6 +8,8 @@ import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { mainNavItems } from "@/data/main-nav-items";
 import { bottomNavItems } from "@/data/bottom-nav-items";
 import { GREET_MSG, botReply, type ChatMsg } from "@/data/buddy-chat";
+import { tampilkanRusa } from "@/lib/deer-visibility";
+import { isDeerLove, setDeerLove, subscribeDeerLove } from "@/lib/deer-love";
 import { InstallAppBanner } from "@/components/install-app-banner";
 
 import { BookOpenText } from "lucide-react";
@@ -356,6 +358,8 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifRead, setNotifRead] = useState(false);
   const [csOpen, setCsOpen] = useState(false);
+  const [rusaBercinta, setRusaBercinta] = useState(isDeerLove);
+  useEffect(() => subscribeDeerLove(setRusaBercinta), []);
   const [csVisible, setCsVisible] = useState(false);
   const [chatMsgs, setChatMsgs] = useState<ChatMsg[]>([GREET_MSG]);
   const [chatInput, setChatInput] = useState("");
@@ -1219,6 +1223,28 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
 
             </div>
           </>
+        )}
+
+        {/* ── Rusa bercinta: sepasang rusa hiasan saling menukar hati ── */}
+        {tampilkanRusa(location) && (
+          <button
+            type="button"
+            onClick={() => setDeerLove(!rusaBercinta)}
+            aria-pressed={rusaBercinta}
+            className={`mb-2 mr-3 flex items-center gap-2 rounded-full border px-3 py-1.5 shadow-lg transition-all duration-300 ${
+              rusaBercinta
+                ? "border-rose-300 bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-rose-500/40"
+                : "border-border bg-card/95 text-foreground hover:border-rose-300"
+            }`}
+          >
+            <Heart className="h-4 w-4 shrink-0" fill={rusaBercinta ? "currentColor" : "none"} strokeWidth={2} />
+            <span className="text-left leading-none">
+              <span className="block whitespace-nowrap text-[11px] font-extrabold tracking-wide">Rusa Bercinta</span>
+              <span className={`mt-0.5 block whitespace-nowrap text-[9px] font-bold ${rusaBercinta ? "text-white/85" : "text-muted-foreground"}`}>
+                {rusaBercinta ? "hati sedang bersemi" : "sentuh untuk bersemi"}
+              </span>
+            </span>
+          </button>
         )}
 
         {/* Toggle button — slides in/out from right */}

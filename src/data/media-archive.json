@@ -551,28 +551,28 @@
   {
     "pointer": "src/assets/digital-preview/preview-card-link-bio.webp.asset.json",
     "filename": "preview-card-link-bio.webp",
-    "source_url": "/__l5e/assets-v1/980837df-ca89-49c1-ab1b-bb10fbe4050f/preview-card-link-bio.webp",
-    "url": "/__l5e/assets-v1/980837df-ca89-49c1-ab1b-bb10fbe4050f/preview-card-link-bio.webp",
-    "size": 17384,
+    "source_url": "/__l5e/assets-v1/313657f1-edf5-4215-b772-1eb077939b38/preview-card-link-bio.webp",
+    "url": "/__l5e/assets-v1/313657f1-edf5-4215-b772-1eb077939b38/preview-card-link-bio.webp",
+    "size": 19756,
     "content_type": "image/webp",
-    "sha256": "bc691c526d7e73b874dccf7c7adb235ae398469a2d797f6bbc210919b883ad4b"
+    "sha256": "07aa0c0ed929429b2cf80a88aa937e067a380e895d2984136ac1e35af03e244a"
   },
   {
     "pointer": "src/assets/digital-preview/preview-card-menu-digital.webp.asset.json",
     "filename": "preview-card-menu-digital.webp",
-    "source_url": "/__l5e/assets-v1/806df31b-1ff1-4626-a1e6-83d1faf2752e/preview-card-menu-digital.webp",
-    "url": "/__l5e/assets-v1/806df31b-1ff1-4626-a1e6-83d1faf2752e/preview-card-menu-digital.webp",
-    "size": 26236,
+    "source_url": "/__l5e/assets-v1/493ffc9e-d192-439a-bf61-a9ea5d60f937/preview-card-menu-digital.webp",
+    "url": "/__l5e/assets-v1/493ffc9e-d192-439a-bf61-a9ea5d60f937/preview-card-menu-digital.webp",
+    "size": 23322,
     "content_type": "image/webp",
-    "sha256": "5090f2fcf22772a332c4259bcf10d43434e4fb6f7bd9a231cc19ad405b06b711"
+    "sha256": "4d2f6ee68f27e27a2d4a68e0a26ba8abc1c9fb05e67f43d1b8190671b8f992f4"
   },
   {
     "pointer": "src/assets/digital-preview/preview-card-menu-pdf.webp.asset.json",
     "filename": "preview-card-menu-pdf.webp",
-    "source_url": "/__l5e/assets-v1/b9eccd57-942a-443e-bd97-e16e06d40d7b/preview-card-menu-pdf.webp",
-    "url": "/__l5e/assets-v1/b9eccd57-942a-443e-bd97-e16e06d40d7b/preview-card-menu-pdf.webp",
-    "size": 26416,
+    "source_url": "/__l5e/assets-v1/f5c1488e-b4a3-42cc-b624-53fa70ca9bb8/preview-card-menu-pdf.webp",
+    "url": "/__l5e/assets-v1/f5c1488e-b4a3-42cc-b624-53fa70ca9bb8/preview-card-menu-pdf.webp",
+    "size": 24342,
     "content_type": "image/webp",
-    "sha256": "eceb039b2e34d4fdc60c8e598d630a6b8363b0d141b269b7518014b5efdeaeb0"
+    "sha256": "d02beaf474d3ea8f253e85b0d37d5da1a059fed43e038840360500d209842f19"
   }
 ]
