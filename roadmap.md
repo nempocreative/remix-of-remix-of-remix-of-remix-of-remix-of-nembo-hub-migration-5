@@ -4,7 +4,8 @@
 - [x] Kode, media ter-track, dan pustaka disalin dari GitHub; build OK; beranda, portofolio, event, Raksa Bumi, CMS terbuka tanpa error.
 - [x] Lovable Cloud aktif: 48 tabel, 12 fungsi, aturan akses, 4 folder berkas privat; isi awal bawaan dimuat.
 - [x] 40 media halaman contoh diunggah ulang dari repo foto yang diberikan pemilik (lihat bagian "Setelah migrasi").
-- [x] `database/restore-after-remix.sql` dijalankan di proyek hasil remix: 11 banner, 7 mitra, 12 portofolio acara, 1 event, arsip media (61 entri), konten halaman, 28 harga dasar tim. Aturan auto-grant admin (`grant_allowlisted_admin` + trigger pada konfirmasi email) dibuat ulang lewat alat database karena `psql` tidak punya izin membuat fungsi/trigger.
+- [x] `database/restore-after-remix.sql` dijalankan di proyek hasil remix: 11 banner, 7 mitra, 12 portofolio acara, 1 event, arsip media (64 entri), konten halaman, 28 harga dasar tim. Aturan auto-grant admin (`grant_allowlisted_admin` + trigger pada konfirmasi email) dibuat ulang lewat alat database karena `psql` tidak punya izin membuat fungsi/trigger.
+- [x] Remix 2026-12-11: semua tabel kosong lagi, cadangan dijalankan ulang lewat alat database dan isinya diperiksa ulang (11/7/12/1/1/1/28 baris; arsip media 64 entri, 16.502.640 byte, sidik jari cocok dengan berkas cadangan).
 - [ ] Data live proyek lama (pendaftaran, kiriman formulir, perubahan CMS, unggahan; tanpa GGS, web GGS sudah dihapus pemilik) dan akun pengguna; menunggu ekspor dari pemilik.
 - [x] Admin CMS disembunyikan dari situs publik (pilihan pemilik: tetap satu proyek, tanpa tautan dari situs).
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
