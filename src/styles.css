@@ -2366,7 +2366,7 @@ html, body, #root {
 .scroll-deer-hati svg { position: absolute; bottom: 0; opacity: 0; }
 .scroll-deer-hati svg:first-child { left: -6px; }
 .scroll-deer-hati svg:last-child { left: 6px; }
-/* Hati hanya muncul saat pengunjung menyalakan "Rusa Bercinta". */
+/* Rusa dan hati hanya muncul saat pengunjung menyalakan "Rusa Bercinta". */
 .scroll-deer-hati[data-bercinta] svg { animation: sd-hati 3s ease-out infinite; }
 .scroll-deer-hati[data-bercinta] svg:last-child { animation-delay: 1.5s; }
 @keyframes sd-hati { 0%, 20% { opacity: 0; transform: translate(-50%, 4px) scale(.4); } 32% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 70% { opacity: .9; transform: translate(-30%, -16px) scale(1) rotate(8deg); } 90%, 100% { opacity: 0; transform: translate(-60%, -26px) scale(.8) rotate(-6deg); } }

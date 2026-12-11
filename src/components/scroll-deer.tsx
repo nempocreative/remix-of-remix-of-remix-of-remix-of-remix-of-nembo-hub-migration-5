@@ -586,6 +586,10 @@ function ScrollDeerRunner() {
 /** Sepasang rusa NEMPO yang ikut lompat-lompat antarbagian saat halaman digulir. */
 export function ScrollDeer() {
   const [enabled, setEnabled] = useState(false);
+  const [aktif, setAktif] = useState(false);
+
+  // Rusa hanya tampil setelah pengunjung menyalakan "Rusa Bercinta".
+  useEffect(() => subscribeDeerLove(setAktif), []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -595,6 +599,6 @@ export function ScrollDeer() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  if (!enabled) return null;
+  if (!enabled || !aktif) return null;
   return createPortal(<ScrollDeerRunner />, document.body);
 }
