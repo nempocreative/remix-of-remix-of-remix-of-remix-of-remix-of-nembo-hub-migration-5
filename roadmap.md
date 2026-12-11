@@ -12,6 +12,8 @@
 - [ ] Akun admin dan tim belum dibuat di proyek ini; alur masuk admin/tim belum diuji.
 
 ## Current requests
+- [x] Ganti nama Kalamuda Community menjadi Nempo Community pada beranda, komunitas, pendaftaran, label kegiatan, judul halaman, dan pesan WhatsApp; foto dan alamat akun tetap.
+- [x] Slider Paket Digital Usahamu terus otomatis setelah disentuh, digeser, difokuskan, atau dipilih titiknya; berulang dari Menu PDF ke Link Bio.
 - [x] Ubah kartu Paket Digital Usahamu menjadi etalase mini: gambar contoh utuh, harga di samping, tiga manfaat utama, dan tombol Pesan/Preview sejajar; tetap ringkas di HP.
 - [x] Berikan ide tampilan paket digital yang lebih kreatif: etalase mini (rekomendasi), tiket paket, atau katalog geser; belum mengubah desain.
 - [x] Mulai paket digital dari Link Bio setiap refresh; pergeseran otomatis hanya berjalan ketika kartu terlihat.
@@ -141,7 +143,7 @@
 - [x] Tombol "Login" dihapus dari menu atas web (halaman /team tetap bisa dibuka lewat alamat langsung).
 - [ ] Catatan arsip media di database (`media_archive`) masih memuat alamat lama untuk 19 berkas; berkas data awal dan `src/data/media-archive.json` sudah benar. Tidak memengaruhi tampilan situs.
 - [x] Paket digital: dua kartu penuh per slide di HP/tablet (tanpa kartu terpotong), kartu ketiga di slide berikutnya.
-- [x] Tombol Putar/Jeda di carousel paket digital dihapus; titik penanda tetap menghentikan pergeseran otomatis.
+- [x] Tombol Putar/Jeda di carousel paket digital dihapus; titik penanda tidak lagi menghentikan pergeseran otomatis.
 - [x] Paket digital: satu kartu penuh per slide di HP, dua di tablet, tiga di layar lebar (pilihan pemilik).
 - [x] Menu PDF: Rp250.000 untuk 3 lembar, lembar tambahan Rp100.000 (pilihan pemilik).
 - [x] Tanam media layanan digital beranda + halaman preview ke dalam repo (berkas asli di samping pointer, kode memakai berkas asli) supaya tidak hilang saat di-remix.

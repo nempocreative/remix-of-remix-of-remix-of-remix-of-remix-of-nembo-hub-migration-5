@@ -1,7 +1,7 @@
 import welcomeVideoPosterUrl from "@/assets/videos/kala-muda-welcome-poster.webp";
 
 /**
- * Beranda carousel slide that plays the Kala Muda welcome video.
+ * Beranda carousel slide that plays the Nempo Community welcome video.
  * The copy sits on top of the video like every other banner slide.
  */
 export interface KalaMudaWelcomeSlide {
@@ -21,7 +21,7 @@ export interface KalaMudaWelcomeSlide {
 export const KALA_MUDA_WELCOME_SLIDE: KalaMudaWelcomeSlide = {
   kind: "welcome-video",
   title: "Ayo gabung komunitas anak muda",
-  description: "Kumpul, berkarya, dan tumbuh bareng Kala Muda — komunitas anak muda Garut.",
+  description: "Kumpul, berkarya, dan tumbuh bareng Nempo Community — komunitas anak muda Garut.",
   label: "KOMUNITAS ANAK MUDA GARUT",
   cta: "Gabung sekarang",
   href: "/recruitment",

@@ -106,7 +106,7 @@ type HeroSlide = HeroBanner | DigitalServiceHero | KalaMudaHero | WelcomeHero;
 
 const kalaMudaSlide: KalaMudaHero = {
   kind: "kala-muda",
-  title: "Temui ruangmu di Kala Muda",
+  title: "Temui ruangmu di Nempo Community",
   description: "Komunitas anak muda Garut untuk berkarya, berbagi cerita, dan tumbuh bersama.",
   label: "KOMUNITAS ANAK MUDA GARUT",
   link: "/komunitas",
@@ -629,7 +629,7 @@ export default function Home() {
               : "nempo.id";
             const copy: { eyebrow: string; title: string; description: string; cta: string; place: string; href: string } = isWelcomeVideo
               ? {
-                  eyebrow: "Kala Muda",
+                  eyebrow: "Nempo Community",
                   title: slide.title,
                   description: slide.description,
                   cta: slide.cta,
@@ -638,10 +638,10 @@ export default function Home() {
                 }
               : isKalaMuda
               ? {
-                  eyebrow: "Kala Muda",
-                  title: "Temui Kala Muda",
+                  eyebrow: "Nempo Community",
+                  title: "Temui Nempo Community",
                   description: slide.description,
-                  cta: "Kenali Kala Muda",
+                  cta: "Kenali Nempo Community",
                   place: slide.label,
                   href: slide.link,
                 }
@@ -722,7 +722,7 @@ export default function Home() {
                   <>
                     <img
                       src={slide.image}
-                      alt="Kala Muda Community, komunitas anak muda Garut"
+                      alt="Nempo Community, komunitas anak muda Garut"
                       width={1280}
                       height={720}
                       loading={isActive ? "eager" : "lazy"}
@@ -768,8 +768,8 @@ export default function Home() {
                       <span className="h-14 w-2 rounded-full bg-white/45" />
                     </div>
                     <div className="absolute bottom-7 right-20 text-right text-white/90">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.28em]">Kala</p>
-                      <p className="text-4xl font-black leading-[0.8] tracking-[-0.08em]">Muda</p>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.28em]">Nempo</p>
+                      <p className="text-4xl font-black leading-[0.8] tracking-[-0.08em]">Community</p>
                     </div>
                   </div>
                 ) : (
@@ -1020,7 +1020,7 @@ export default function Home() {
                 </div>
 
                 <p className="hidden max-w-lg text-sm leading-relaxed text-muted-foreground sm:block lg:text-base">
-                  Malam musik dan komedi bareng NEMPO.ID × Kala Muda di Good Story Cafe.
+                  Malam musik dan komedi bareng NEMPO.ID × Nempo Community di Good Story Cafe.
                 </p>
                 <span className="mt-1 inline-flex w-fit items-center gap-1 whitespace-nowrap rounded-full bg-primary px-3 py-1.5 text-[12px] font-bold text-primary-foreground sm:gap-1.5 sm:px-4 sm:py-2 sm:text-sm">
                   <span className="sm:hidden">Lihat detail</span><span className="hidden sm:inline">Lihat detail event</span>

@@ -170,9 +170,9 @@ export default function KomunitasPage() {
   return (
     <Layout>
       <SEO
-        title="Kala Muda — Komunitas Anak Muda Jawa Barat"
-        description="Kala Muda adalah ruang anak muda Jawa Barat untuk menemukan karya, event, komunitas, dan peluang untuk berkarya bersama."
-        keywords="Kala Muda, komunitas anak muda Jawa Barat, event Jawa Barat, karya anak muda"
+        title="Nempo Community — Komunitas Anak Muda Jawa Barat"
+        description="Nempo Community adalah ruang anak muda Jawa Barat untuk menemukan karya, event, komunitas, dan peluang untuk berkarya bersama."
+        keywords="Nempo Community, komunitas anak muda Jawa Barat, event Jawa Barat, karya anak muda"
         path="/komunitas"
       />
 
@@ -190,7 +190,7 @@ export default function KomunitasPage() {
           <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-20 lg:pt-20">
             <div>
               <span className="inline-flex items-center rounded-full border border-[#a62f78]/25 bg-white/70 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#a62f78]">
-                Komunitas oleh Kala Muda
+                Komunitas oleh Nempo Community
               </span>
               <h1 className="mt-5 max-w-xl text-[clamp(2.5rem,5.4vw,4.6rem)] font-black leading-[1.02] tracking-[-0.045em] text-[#182b39]">
                 Bikin sesuatu.
@@ -200,7 +200,7 @@ export default function KomunitasPage() {
                 </span>
               </h1>
               <p className="mt-5 max-w-lg text-sm leading-6 text-[#5f6b6f] sm:mt-6 sm:text-base sm:leading-7 lg:text-lg">
-                Kala Muda adalah ruang untuk anak muda Jawa Barat yang suka
+                Nempo Community adalah ruang untuk anak muda Jawa Barat yang suka
                 berkarya, datang ke acara, bertemu orang baru, dan punya cerita
                 untuk dibagikan.
               </p>
@@ -211,7 +211,7 @@ export default function KomunitasPage() {
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#a62f78] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#7b2866]/25 transition hover:-translate-y-0.5 hover:bg-[#862761] sm:w-auto"
                 >
-                  Kenali Kala Muda
+                  Kenali Nempo Community
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <a
@@ -475,7 +475,7 @@ export default function KomunitasPage() {
                 mulai memperkenalkan diri.
               </p>
               <p className="mt-5 text-sm leading-7 text-[#62677c]">
-                Kala Muda membuka ruang untuk musik, seni, komunitas, dan
+                Nempo Community membuka ruang untuk musik, seni, komunitas, dan
                 ide-ide baru. Kegiatannya dibuat agar kamu bisa datang sebagai
                 dirimu sendiri, mencoba hal baru, lalu menemukan orang-orang
                 yang punya semangat serupa.
@@ -486,7 +486,7 @@ export default function KomunitasPage() {
                 rel="noopener noreferrer"
                 className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#a62f78] transition hover:gap-3"
               >
-                Lihat kegiatan Kala Muda
+                Lihat kegiatan Nempo Community
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
@@ -496,7 +496,7 @@ export default function KomunitasPage() {
               Kegiatan
             </span>
             <h2 className="mt-2 text-2xl font-black tracking-[-0.035em] text-[#37215b] sm:text-3xl lg:text-4xl">
-              Momen bersama Kala Muda
+              Momen bersama Nempo Community
             </h2>
             <KegiatanSlider photos={kegiatanPhotos} />
           </div>
@@ -553,7 +553,7 @@ export default function KomunitasPage() {
               <h2 className="mt-2 max-w-md text-2xl font-black leading-tight tracking-[-0.04em] text-[#37215b] sm:text-3xl lg:text-4xl">
                 Daftar jadi bagian
                 <br />
-                <span className="text-[#a62f78]">Kala Muda Community.</span>
+                <span className="text-[#a62f78]">Nempo Community.</span>
               </h2>
               <p className="mt-4 max-w-md text-sm leading-7 text-[#62677c]">
                 Isi formulir singkat ini dan ceritakan minatmu. Tim kami akan
@@ -620,7 +620,7 @@ export default function KomunitasPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/10"
                 >
-                  Sapa Kala Muda
+                  Sapa Nempo Community
                   <Instagram className="h-4 w-4" />
                 </a>
                 <Link

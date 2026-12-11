@@ -37,7 +37,7 @@ use the editor.
 
 - Product examples use dedicated leaf routes outside the shared site shell; their media (and the homepage digital-offer thumbnails) is tracked in `src/assets/digital-preview/` next to its pointer and code imports the real file; why: each preview opens as a focused example, and the media must survive a remix or a deploy outside Lovable.
 - The homepage digital offers show one whole card per slide on phones, two on tablets and three on wide screens, never a partly visible card; why: the owner wants the packages in one precise row on every screen.
-- Reset the digital-offer carousel to its first card on mount and auto-advance only while it is visible; why: refreshing must show Link Bio before offscreen timers can reach Menu PDF.
+- Reset the digital-offer carousel to its first card on mount and auto-advance only while it is visible, looping without disabling autoplay on pointer, wheel, focus or dot selection; why: refreshing must show Link Bio and visitor interactions must not permanently stop the packages.
 
 - Digital preview bodies live in route-independent components shared by leaf routes and the Nempo compatibility switch; why: preview-shell navigation must resolve the same pages as direct TanStack navigation without importing route modules.
 - `/preview` redirects to the digital services chooser, in both the TanStack index route and the Nempo compatibility switch; why: the bare address must never fall through to a generic or missing page.
@@ -45,3 +45,4 @@ use the editor.
 - An absolutely positioned control is a plain `<button>`, not the shared `Button`; why: `Button`'s elevate classes force `position: relative`, which dropped the Link Bio share button into the flow and left a gap under the video.
 - Keep CMS entry points out of the public route tree and team login imports; retired CMS paths return not found before loading the public shell, because the separate admin must not enter the site's deployment graph.
 - Exclude dormant CMS sources from public Tailwind scanning and stylesheet imports, because even unmounted admin styles must not inflate the public CSS payload.
+- Recruitment has an explicit leaf route mounting NempoShell alongside its compatibility page; why: direct visits carry page-specific metadata without changing the shared public layout.

@@ -99,9 +99,6 @@ export function NempoServicesSection() {
         ref={trackRef}
         role="group"
         aria-label="Pilihan paket digital"
-        onPointerDown={() => setPlaying(false)}
-        onWheel={(event) => { if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) setPlaying(false); }}
-        onFocusCapture={() => setPlaying(false)}
         className="-mx-1 flex snap-x snap-mandatory scroll-px-1 items-stretch gap-4 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {HOME_DIGITAL_OFFERS.map((offer, index) => {
@@ -146,9 +143,9 @@ export function NempoServicesSection() {
         <div className="mt-3 flex items-center justify-center gap-3">
           <div className="flex items-center gap-1">
             {Array.from({ length: pages }, (_, index) => (
-              <button key={index} type="button" aria-label={`Tampilkan paket bagian ${index + 1}`} aria-current={active === index ? "true" : undefined} onClick={() => { setPlaying(false); goTo(index); }} className="grid h-8 w-8 place-items-center">
+              <Button key={index} type="button" variant="ghost" size="icon" aria-label={`Tampilkan paket bagian ${index + 1}`} aria-current={active === index ? "true" : undefined} onClick={() => goTo(index)} className="h-8 w-8">
                 <span className={`block h-2 rounded-full transition-all ${active === index ? "w-6 bg-primary" : "w-2 bg-border"}`} />
-              </button>
+              </Button>
             ))}
           </div>
         </div>

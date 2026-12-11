@@ -10,9 +10,9 @@ export default function RecruitmentPage() {
   return (
     <Layout>
       <SEO
-        title="Recruitment — Gabung Kala Muda Community"
-        description="Isi formulir open recruitment Kala Muda Community. Terbuka untuk pelajar, mahasiswa, dan umum tanpa biaya pendaftaran."
-        keywords="recruitment Kala Muda, open recruitment, komunitas anak muda Jawa Barat, gabung komunitas"
+        title="Recruitment — Gabung Nempo Community"
+        description="Isi formulir open recruitment Nempo Community. Terbuka untuk pelajar, mahasiswa, dan umum tanpa biaya pendaftaran."
+        keywords="recruitment Nempo Community, open recruitment, komunitas anak muda Jawa Barat, gabung komunitas"
         path="/recruitment"
       />
 
@@ -34,7 +34,7 @@ export default function RecruitmentPage() {
             </span>
             <h1 className="mt-4 max-w-2xl text-3xl font-black leading-tight tracking-[-0.04em] text-[#37215b] sm:text-4xl lg:text-5xl">
               Gabung bareng{" "}
-              <span className="text-[#a62f78]">Kala Muda Community.</span>
+              <span className="text-[#a62f78]">Nempo Community.</span>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-7 text-[#62677c] sm:text-base">
               Isi formulir singkat ini dan ceritakan minatmu. Tim kami akan
@@ -67,7 +67,7 @@ export default function RecruitmentPage() {
           <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62f78]">Selamat datang</p>
             <h2 className="mt-2 text-2xl font-black tracking-[-0.035em] sm:text-3xl">
-              Hai, calon keluarga Kala Muda! 👋
+              Hai, calon keluarga Nempo Community! 👋
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-[#62677c]">
               Kreator, fotografer, desainer, sampai anak event — semua punya tempat di sini.
@@ -76,8 +76,8 @@ export default function RecruitmentPage() {
             <NempoOrganizerVideo
               src={welcomeVideoUrl}
               poster={welcomePosterUrl}
-              label="Video selamat datang Kala Muda Community"
-              sectionLabel="Video selamat datang Kala Muda"
+              label="Video selamat datang Nempo Community"
+              sectionLabel="Video selamat datang Nempo Community"
               className="mt-6 overflow-hidden rounded-[2rem] border border-[#e5d3e6] bg-white shadow-xl shadow-[#6e4bb4]/15"
             />
           </div>
@@ -89,7 +89,7 @@ export default function RecruitmentPage() {
             <h2 className="text-2xl font-black tracking-[-0.035em] sm:text-3xl">Yang kamu dapat</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { icon: CalendarHeart, t: "Terlibat di event", d: "Ikut jadi bagian tim di acara-acara Kala Muda." },
+                { icon: CalendarHeart, t: "Terlibat di event", d: "Ikut jadi bagian tim di acara-acara Nempo Community." },
                 { icon: GraduationCap, t: "Belajar langsung", d: "Asah skill kreatif, konten, dan organisasi bareng tim." },
                 { icon: Handshake, t: "Relasi baru", d: "Kenalan dengan anak muda dan kreator se-Jawa Barat." },
                 { icon: FolderOpen, t: "Portofolio nyata", d: "Pengalaman yang bisa kamu tunjukkan ke mana saja." },
@@ -109,7 +109,7 @@ export default function RecruitmentPage() {
           <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
             <div className="rounded-[2rem] border border-[#e5d3e6] bg-white p-5 shadow-xl shadow-[#6e4bb4]/10 sm:p-8">
               <h2 className="text-xl font-black tracking-[-0.03em] sm:text-2xl">Formulir pendaftaran</h2>
-              <p className="mt-1 mb-6 text-sm text-[#62677c]">Cuma butuh 1 menit. Isianmu langsung dibuka di WhatsApp resmi Kala Muda.</p>
+              <p className="mt-1 mb-6 text-sm text-[#62677c]">Cuma butuh 1 menit. Isianmu langsung dibuka di WhatsApp resmi Nempo Community.</p>
               <CommunityApplicationForm />
             </div>
           </div>
