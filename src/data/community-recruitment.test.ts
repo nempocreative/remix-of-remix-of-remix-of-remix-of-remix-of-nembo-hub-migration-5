@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applicationWaUrl, buildApplicationMessage, interestOptions, originOptions } from "./community-recruitment";
+import { applicationWaUrl, buildApplicationMessage, interestOptions, originOptions, regionOptions } from "./community-recruitment";
 import { NEMPO_WA_URL } from "../lib/contact";
 
 const sample = {
@@ -15,6 +15,15 @@ const sample = {
 };
 
 describe("formulir recruitment", () => {
+  it("menawarkan enam wilayah sesuai permintaan", () => {
+    expect([...regionOptions]).toEqual(["Bandung", "Bogor", "Tasikmalaya", "Sumedang", "Sukabumi", "Cianjur"]);
+  });
+
+  it.each(["Bandung", "Bogor", "Tasikmalaya", "Sumedang", "Sukabumi", "Cianjur"])("meneruskan wilayah %s ke pesan pendaftaran WhatsApp", (region) => {
+    const url = new URL(applicationWaUrl({ ...sample, region }));
+    expect(url.searchParams.get("text")?.split("\n")).toContain(`Wilayah Nempo Community: ${region}`);
+  });
+
   it("pilihan minat persis seperti yang diminta", () => {
     expect([...interestOptions]).toEqual([
       "Designer",

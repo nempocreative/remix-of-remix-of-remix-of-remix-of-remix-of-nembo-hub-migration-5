@@ -16,6 +16,9 @@ export const interestOptions = [
 /** Pilihan kategori asal pendaftar — satu sumber untuk formulir. */
 export const originOptions = ["Sekolah", "Kuliah", "Umum"] as const;
 
+/** Wilayah komunitas yang dapat dipilih saat mendaftar. */
+export const regionOptions = ["Bandung", "Bogor", "Tasikmalaya", "Sumedang", "Sukabumi", "Cianjur"] as const;
+
 /** Pilihan hobi; "Lainnya" diisi manual. */
 export const hobbyOptions = ["Tari", "Bernyanyi", "Musik", "Lainnya"] as const;
 
@@ -25,6 +28,7 @@ export type CommunityApplication = {
   whatsapp: string;
   interest: string;
   origin_type: string;
+  region?: string;
   origin_name?: string;
   hobby?: string;
   reason?: string;
@@ -38,6 +42,7 @@ export function buildApplicationMessage(app: CommunityApplication) {
     `Nama: ${app.full_name}`,
     `WhatsApp: ${app.whatsapp}`,
     `Email: ${app.email}`,
+    ...(app.region ? [`Wilayah Nempo Community: ${app.region}`] : []),
     `Asal: ${app.origin_type}${app.origin_name ? ` — ${app.origin_name}` : ""}`,
     `Minat: ${app.interest}`,
   ];

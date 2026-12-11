@@ -12,6 +12,7 @@
 - [ ] Akun admin dan tim belum dibuat di proyek ini; alur masuk admin/tim belum diuji.
 
 ## Current requests
+- [x] Tambahkan pilihan wilayah Nempo Community pada formulir bersama: Bandung, Bogor, Tasikmalaya, Sumedang, Sukabumi, Cianjur; pilihan ikut ke pesan WhatsApp.
 - [x] Ganti nama Kalamuda Community menjadi Nempo Community pada beranda, komunitas, pendaftaran, label kegiatan, judul halaman, dan pesan WhatsApp; foto dan alamat akun tetap.
 - [x] Slider Paket Digital Usahamu terus otomatis setelah disentuh, digeser, difokuskan, atau dipilih titiknya; berulang dari Menu PDF ke Link Bio.
 - [x] Ubah kartu Paket Digital Usahamu menjadi etalase mini: gambar contoh utuh, harga di samping, tiga manfaat utama, dan tombol Pesan/Preview sejajar; tetap ringkas di HP.

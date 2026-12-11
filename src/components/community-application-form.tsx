@@ -3,7 +3,8 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
 import { NEMPO_WA_NUMBER } from "@/lib/contact";
-import { applicationWaUrl, hobbyOptions, interestOptions, originOptions } from "@/data/community-recruitment";
+import { applicationWaUrl, hobbyOptions, interestOptions, originOptions, regionOptions } from "@/data/community-recruitment";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const applicationSchema = z.object({
   full_name: z
@@ -22,6 +23,7 @@ const applicationSchema = z.object({
     .regex(/^[0-9+\-\s]{9,16}$/, "Nomor WhatsApp belum benar"),
   interest: z.string().min(1, "Pilih salah satu minat"),
   origin_type: z.string().min(1, "Pilih salah satu asal"),
+  region: z.enum(regionOptions).or(z.literal("")),
   origin_name: z
     .string()
     .trim()
@@ -58,6 +60,7 @@ const emptyForm: ApplicationForm = {
   whatsapp: "",
   interest: "",
   origin_type: "",
+  region: "",
   origin_name: "",
   hobby: "",
   hobby_other: "",
@@ -234,6 +237,18 @@ export function CommunityApplicationForm() {
                   {errors.email}
                 </p>
               )}
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="community_region" className={labelClass}>Wilayah Nempo Community</label>
+              <Select value={form.region} onValueChange={(value) => updateField("region", value)}>
+                <SelectTrigger id="community_region" className="h-12 bg-background text-foreground">
+                  <SelectValue placeholder="Pilih wilayah" />
+                </SelectTrigger>
+                <SelectContent>
+                  {regionOptions.map((region) => <SelectItem key={region} value={region}>{region}</SelectItem>)}
+                </SelectContent>
+              </Select>
+              {errors.region && <p className="mt-1.5 text-xs font-semibold text-destructive">{errors.region}</p>}
             </div>
             <div className="sm:col-span-2">
               <span className={labelClass}>Asal</span>
