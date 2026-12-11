@@ -3,6 +3,7 @@ import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
 import { Link } from "@/lib/wouter";
 import { CommunityApplicationForm } from "@/components/community-application-form";
+import { CommunityRequirements } from "@/components/community-requirements";
 import { KegiatanSlider } from "@/components/kegiatan-slider";
 import { NempoCreatorTeamCard } from "@/components/nempo-creator-team-card";
 import {
@@ -58,21 +59,21 @@ const kegiatanPhotos = [
 const focusAreas = [
   {
     icon: School,
-    title: "Sekolah",
+    title: "SMK",
     description:
-      "Pelajar SMP, SMA, atau SMK. Cukup tulis nama sekolahmu di formulir — mulai berkarya sejak sekarang.",
+      "Siswa SMK yang ingin belajar dan mengembangkan keterampilan lewat kegiatan serta proyek nyata. Tulis nama SMK-mu saat mendaftar.",
   },
   {
     icon: GraduationCap,
-    title: "Kuliah / Univ",
+    title: "Kuliah",
     description:
       "Mahasiswa dari kampus mana pun. Tulis nama kampusmu, lalu bawa ilmu dan idemu ke proyek nyata.",
   },
   {
     icon: Users,
-    title: "Umum",
+    title: "Fresh graduate",
     description:
-      "Sudah bekerja, freelance, atau sedang cari kegiatan baru? Tetap boleh daftar dan ikut bergerak.",
+      "Lulusan baru sekolah atau perguruan tinggi yang ingin menambah pengalaman, relasi, dan portofolio bersama tim.",
   },
 ];
 
@@ -543,6 +544,8 @@ export default function KomunitasPage() {
           </div>
         </section>
 
+        <CommunityRequirements />
+
         {/* ===== OPEN RECRUITMENT FORM ===== */}
         <section id="gabung" className="border-y border-[#d9daf3] bg-[#f5f5ff]">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[.85fr_1.15fr] lg:gap-16 lg:px-8">
@@ -561,7 +564,7 @@ export default function KomunitasPage() {
               </p>
               <ul className="mt-6 space-y-3">
                 {[
-                  "Asal: Sekolah, Kuliah / Univ, atau Umum",
+                  "Untuk siswa SMK, mahasiswa, dan fresh graduate",
                   `Pilih satu dari ${interestOptions.length} minat: ${interestOptions.join(", ")}`,
                   "Hobi boleh lebih dari satu: Tari, Bernyanyi, Musik, atau isi sendiri",
                   "Tanpa biaya — isian langsung terkirim ke WhatsApp tim kami",

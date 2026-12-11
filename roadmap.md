@@ -12,6 +12,7 @@
 - [ ] Akun admin dan tim belum dibuat di proyek ini; alur masuk admin/tim belum diuji.
 
 ## Current requests
+- [x] Lengkapi syarat Nempo Community untuk SMK, Kuliah, dan Fresh graduate; aturan kerja sama, tanggung jawab, komunikasi, etika, belajar, serta sertifikat setelah minimal 6 bulan aktif tampil di pendaftaran dan komunitas.
 - [x] Tambahkan pilihan wilayah Nempo Community pada formulir bersama: Bandung, Bogor, Tasikmalaya, Sumedang, Sukabumi, Cianjur; pilihan ikut ke pesan WhatsApp.
 - [x] Ganti nama Kalamuda Community menjadi Nempo Community pada beranda, komunitas, pendaftaran, label kegiatan, judul halaman, dan pesan WhatsApp; foto dan alamat akun tetap.
 - [x] Slider Paket Digital Usahamu terus otomatis setelah disentuh, digeser, difokuskan, atau dipilih titiknya; berulang dari Menu PDF ke Link Bio.

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applicationWaUrl, buildApplicationMessage, interestOptions, originOptions, regionOptions } from "./community-recruitment";
+import { applicationWaUrl, buildApplicationMessage, certificateMinimumActiveMonths, interestOptions, originOptions, originLabels, regionOptions } from "./community-recruitment";
 import { NEMPO_WA_URL } from "../lib/contact";
 
 const sample = {
@@ -15,6 +15,13 @@ const sample = {
 };
 
 describe("formulir recruitment", () => {
+  it("mensyaratkan minimal enam bulan aktif untuk sertifikat", () => {
+    expect(certificateMinimumActiveMonths).toBe(6);
+  });
+
+  it("memetakan kategori pendaftar SMK, Kuliah, dan Fresh graduate ke nilai arsip yang tetap kompatibel", () => {
+    expect(originOptions.map((value) => originLabels[value])).toEqual(["SMK", "Kuliah", "Fresh graduate"]);
+  });
   it("menawarkan enam wilayah sesuai permintaan", () => {
     expect([...regionOptions]).toEqual(["Bandung", "Bogor", "Tasikmalaya", "Sumedang", "Sukabumi", "Cianjur"]);
   });
@@ -49,10 +56,10 @@ describe("formulir recruitment", () => {
     expect(msg).toContain("Cerita: Suka motret acara kampus");
   });
 
-  it("asal umum tanpa nama asal tidak menambah tanda pisah", () => {
+  it("fresh graduate tanpa nama asal tidak menambah tanda pisah", () => {
     const msg = buildApplicationMessage({ ...sample, origin_type: "Umum", origin_name: undefined });
-    expect(msg).toContain("Asal: Umum");
-    expect(msg).not.toContain("Asal: Umum —");
+    expect(msg).toContain("Asal: Fresh graduate");
+    expect(msg).not.toContain("Asal: Fresh graduate —");
   });
 
   it("tanpa cerita opsional, pesan tidak menambah baris cerita", () => {

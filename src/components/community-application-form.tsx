@@ -3,7 +3,8 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
 import { NEMPO_WA_NUMBER } from "@/lib/contact";
-import { applicationWaUrl, hobbyOptions, interestOptions, originOptions, regionOptions } from "@/data/community-recruitment";
+import { applicationWaUrl, hobbyOptions, interestOptions, originOptions, originLabels, regionOptions } from "@/data/community-recruitment";
+import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const applicationSchema = z.object({
@@ -69,9 +70,9 @@ const emptyForm: ApplicationForm = {
 
 /** Label dan contoh isian nama asal sesuai kategori yang dipilih. */
 const originNameLabel: Record<string, { label: string; placeholder: string }> = {
-  Sekolah: { label: "Nama sekolah", placeholder: "Contoh: SMAN 1 Garut" },
+  Sekolah: { label: "Nama SMK", placeholder: "Contoh: SMKN 1 Garut" },
   Kuliah: { label: "Nama kampus", placeholder: "Contoh: Universitas Garut" },
-  Umum: { label: "Asal (opsional)", placeholder: "Contoh: Garut Kota / instansi tempat bekerja" },
+  Umum: { label: "Sekolah / kampus terakhir (opsional)", placeholder: "Nama sekolah atau kampus tempat kamu lulus" },
 };
 
 const inputClass =
@@ -256,19 +257,16 @@ export function CommunityApplicationForm() {
                 {originOptions.map((option) => {
                   const active = form.origin_type === option;
                   return (
-                    <button
+                    <Button
                       key={option}
                       type="button"
+                      variant={active ? "default" : "outline"}
                       aria-pressed={active}
                       onClick={() => updateField("origin_type", option)}
-                      className={`rounded-2xl border px-3 py-3 text-center text-xs font-bold transition sm:text-sm ${
-                        active
-                          ? "border-[#a62f78] bg-[#a62f78] text-white shadow-md shadow-[#a62f78]/20"
-                          : "border-[#d8def5] bg-[#faf9ff] text-[#37215b] hover:border-[#a62f78]/40"
-                      }`}
+                      className="h-auto min-h-12 whitespace-normal px-2 py-3 text-center text-xs font-bold sm:text-sm"
                     >
-                      {option === "Kuliah" ? "Kuliah / Univ" : option}
-                    </button>
+                      {originLabels[option]}
+                    </Button>
                   );
                 })}
               </div>

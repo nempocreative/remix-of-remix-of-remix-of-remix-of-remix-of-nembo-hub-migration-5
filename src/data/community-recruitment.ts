@@ -16,6 +16,23 @@ export const interestOptions = [
 /** Pilihan kategori asal pendaftar — satu sumber untuk formulir. */
 export const originOptions = ["Sekolah", "Kuliah", "Umum"] as const;
 
+// Keep archive-compatible values while presenting the current eligibility categories.
+export const originLabels: Record<(typeof originOptions)[number], string> = {
+  Sekolah: "SMK",
+  Kuliah: "Kuliah",
+  Umum: "Fresh graduate",
+};
+export const certificateMinimumActiveMonths = 6;
+export const communityRules = [
+  "Mampu bekerja sama dalam tim dan saling membantu.",
+  "Bersedia aktif mengikuti kegiatan, diskusi, dan proyek komunitas sesuai kesepakatan tim.",
+  "Bertanggung jawab atas tugas dan menjaga ketepatan waktu.",
+  "Berkomunikasi dengan baik, terbuka terhadap masukan, dan memberi kabar jika berhalangan.",
+  "Menghargai perbedaan, menjaga sopan santun, dan tidak melakukan perundungan atau diskriminasi.",
+  "Mau belajar, berbagi ide, dan mengembangkan kemampuan; tidak harus sudah berpengalaman.",
+  "Menjaga nama baik komunitas, menghargai karya orang lain, dan menjaga informasi pribadi anggota.",
+] as const;
+
 /** Wilayah komunitas yang dapat dipilih saat mendaftar. */
 export const regionOptions = ["Bandung", "Bogor", "Tasikmalaya", "Sumedang", "Sukabumi", "Cianjur"] as const;
 
@@ -43,7 +60,7 @@ export function buildApplicationMessage(app: CommunityApplication) {
     `WhatsApp: ${app.whatsapp}`,
     `Email: ${app.email}`,
     ...(app.region ? [`Wilayah Nempo Community: ${app.region}`] : []),
-    `Asal: ${app.origin_type}${app.origin_name ? ` — ${app.origin_name}` : ""}`,
+    `Asal: ${originOptions.includes(app.origin_type as (typeof originOptions)[number]) ? originLabels[app.origin_type as (typeof originOptions)[number]] : app.origin_type}${app.origin_name ? ` — ${app.origin_name}` : ""}`,
     `Minat: ${app.interest}`,
   ];
   if (app.hobby) lines.push(`Hobi: ${app.hobby}`);

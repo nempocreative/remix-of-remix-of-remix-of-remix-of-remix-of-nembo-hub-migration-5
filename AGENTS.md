@@ -46,3 +46,4 @@ use the editor.
 - Keep CMS entry points out of the public route tree and team login imports; retired CMS paths return not found before loading the public shell, because the separate admin must not enter the site's deployment graph.
 - Exclude dormant CMS sources from public Tailwind scanning and stylesheet imports, because even unmounted admin styles must not inflate the public CSS payload.
 - Recruitment has an explicit leaf route mounting NempoShell alongside its compatibility page; why: direct visits carry page-specific metadata without changing the shared public layout.
+- Community eligibility labels map to existing archive origin values, and both public pages share one requirements component backed by browser-safe data; why: new public labels must not break existing insert access rules or duplicate membership conditions.

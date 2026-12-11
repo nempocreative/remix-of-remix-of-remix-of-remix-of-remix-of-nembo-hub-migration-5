@@ -1,6 +1,7 @@
 import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
 import { CommunityApplicationForm } from "@/components/community-application-form";
+import { CommunityRequirements } from "@/components/community-requirements";
 import { NempoOrganizerVideo } from "@/components/nempo-organizer-video";
 import welcomeVideoUrl from "@/assets/videos/kala-muda-welcome-hd.mp4";
 import welcomePosterUrl from "@/assets/videos/kala-muda-welcome-poster.webp";
@@ -11,7 +12,7 @@ export default function RecruitmentPage() {
     <Layout>
       <SEO
         title="Recruitment — Gabung Nempo Community"
-        description="Isi formulir open recruitment Nempo Community. Terbuka untuk pelajar, mahasiswa, dan umum tanpa biaya pendaftaran."
+        description="Gabung Nempo Community untuk siswa SMK, mahasiswa, dan fresh graduate. Berkarya dalam tim dan dapatkan sertifikat setelah minimal 6 bulan aktif."
         keywords="recruitment Nempo Community, open recruitment, komunitas anak muda Jawa Barat, gabung komunitas"
         path="/recruitment"
       />
@@ -42,10 +43,10 @@ export default function RecruitmentPage() {
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
               {[
-                "Terbuka untuk pelajar, mahasiswa, dan umum",
+                "Untuk siswa SMK, mahasiswa, dan fresh graduate",
                 "Tanpa biaya pendaftaran",
                 "Boleh daftar lebih dari satu minat nanti",
-                  "Pilih asal: sekolah, kuliah, atau umum — plus hobimu",
+                "Sertifikat setelah minimal 6 bulan aktif",
               ].map((point) => (
                 <li
                   key={point}
@@ -103,6 +104,8 @@ export default function RecruitmentPage() {
             </div>
           </div>
         </section>
+
+        <CommunityRequirements />
 
         {/* ===== FORM ===== */}
         <section id="gabung" className="scroll-mt-24 border-b border-[#d9daf3]">
