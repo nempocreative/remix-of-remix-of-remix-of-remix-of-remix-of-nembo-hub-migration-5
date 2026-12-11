@@ -10,6 +10,7 @@ export const interestOptions = [
   "Content Creator",
   "Videografer dan Fotographer",
   "Marketing",
+  "Public Relation",
   "Event Management",
 ] as const;
 
@@ -41,6 +42,8 @@ export type CareerLevel = {
   /** Kapan jenjang ini biasanya dicapai. */
   timing: string;
   detail: string;
+  /** Warna aksen jenjang, dipakai kartu syarat & komitmen. */
+  accent: string;
 };
 
 export const careerLevels: readonly CareerLevel[] = [
@@ -49,24 +52,28 @@ export const careerLevels: readonly CareerLevel[] = [
     title: "Anggota",
     timing: "Bulan 0–6",
     detail: "Belajar, ikut kegiatan, dan menyelesaikan tugas tim. Sertifikat keaktifan diberikan setelah minimal 6 bulan.",
+    accent: "#6e4bb4",
   },
   {
     step: 2,
     title: "Anggota Aktif",
     timing: "Setelah 6 bulan",
     detail: "Memimpin tugas kecil, mendampingi anggota baru, dan ikut membawa proyek bersama tim.",
+    accent: "#1f7a6d",
   },
   {
     step: 3,
     title: "Koordinator Divisi atau Wilayah",
     timing: "12 bulan ke atas",
     detail: "Memimpin satu bidang sesuai minat, atau menggerakkan kegiatan komunitas di wilayahnya.",
+    accent: "#c2581f",
   },
   {
     step: 4,
     title: "Core Team",
     timing: "Anggota terpilih",
     detail: "Menentukan program komunitas, menjadi mentor, dan berpeluang masuk tim kerja Nempo.id Creative Company.",
+    accent: "#a62f78",
   },
 ] as const;
 

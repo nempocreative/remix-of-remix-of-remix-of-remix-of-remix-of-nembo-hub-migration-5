@@ -25,11 +25,12 @@ describe("formulir recruitment", () => {
     expect(careerLevels[1]?.timing).toBe(`Setelah ${certificateMinimumActiveMonths} bulan`);
   });
 
-  it("setiap jenjang punya nama, waktu, dan penjelasan yang terisi", () => {
+  it("setiap jenjang punya nama, waktu, penjelasan, dan warna aksen yang terisi", () => {
     for (const level of careerLevels) {
       expect(level.title.trim().length).toBeGreaterThan(0);
       expect(level.timing.trim().length).toBeGreaterThan(0);
       expect(level.detail.trim().length).toBeGreaterThan(0);
+      expect(level.accent).toMatch(/^#[0-9a-f]{6}$/i);
     }
     expect(careerNote).toContain("keaktifan");
   });
@@ -53,8 +54,16 @@ describe("formulir recruitment", () => {
       "Content Creator",
       "Videografer dan Fotographer",
       "Marketing",
+      "Public Relation",
       "Event Management",
     ]);
+  });
+
+  it("setiap minat punya kartu di halaman komunitas", () => {
+    const src = readFileSync(resolve(process.cwd(), "src/pages/komunitas.tsx"), "utf8");
+    for (const option of interestOptions) {
+      expect(src.includes(`"${option}": {`) || src.includes(`${option}: {`)).toBe(true);
+    }
   });
 
   it("pilihan asal persis: Sekolah, Kuliah, Umum", () => {

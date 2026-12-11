@@ -17,7 +17,7 @@ export function CommunityRequirements() {
           ))}
         </ul>
 
-        <div className="mt-7 flex items-start gap-3 border-t border-border pt-6">
+        <div className="mt-7 flex items-start gap-3 rounded-2xl border border-border border-l-4 bg-primary/5 p-4" style={{ borderLeftColor: "#a62f78" }}>
           <Award aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-primary" />
           <div>
             <h3 className="text-base font-bold">Sertifikat keaktifan</h3>
@@ -36,14 +36,22 @@ export function CommunityRequirements() {
 
           <ol className="mt-5 grid gap-3 sm:grid-cols-2">
             {careerLevels.map((level) => (
-              <li key={level.step} className="flex gap-3 rounded-xl border border-border bg-primary/5 p-3">
-                <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-extrabold text-primary-foreground">
+              <li
+                key={level.step}
+                className="flex gap-3 rounded-xl border border-border border-l-4 bg-primary/5 p-3"
+                style={{ borderLeftColor: level.accent }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-primary-foreground"
+                  style={{ backgroundColor: level.accent }}
+                >
                   {level.step}
                 </span>
                 <div>
-                  <p className="text-sm font-bold">
-                    {level.title}
-                    <span className="ml-1 text-xs font-medium text-muted-foreground">· {level.timing}</span>
+                  <p className="text-sm font-bold">{level.title}</p>
+                  <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                    {level.timing}
                   </p>
                   <p className="mt-1 text-sm leading-6 text-muted-foreground">{level.detail}</p>
                 </div>

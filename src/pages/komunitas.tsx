@@ -15,6 +15,7 @@ import {
   Code2,
   Footprints,
   GraduationCap,
+  Handshake,
   Instagram,
   Lightbulb,
   MapPin,
@@ -123,6 +124,13 @@ const trackDetails: Record<(typeof interestOptions)[number], Omit<Track, "title"
     tag: "Promosi",
     image: communityMarketingImage,
   },
+  "Public Relation": {
+    icon: Handshake,
+    description: "Menghubungkan komunitas dengan media, sponsor, dan mitra — membangun citra, mengajak kerja sama, dan menjaga hubungan baik.",
+    accent: "#0e7c86",
+    tag: "Relasi",
+    image: kegiatanGoodStory,
+  },
   "Event Management": {
     icon: CalendarDays,
     description: "Rundown, koordinasi tim, dan panggung — jadi bagian dari tim di balik acara Nempo.",
@@ -150,18 +158,24 @@ const waysToJoin = [
     title: "Datang dan kenalan",
     description:
       "Ikuti kegiatan yang paling dekat dengan minatmu. Tidak perlu menunggu jadi ahli untuk mulai datang.",
+    icon: MapPin,
+    accent: "#a62f78",
   },
   {
     number: "02",
     title: "Bawa sesuatu",
     description:
       "Bisa karya, ide, pengalaman, atau sekadar waktu dan tenaga. Semua punya tempat di sini.",
+    icon: Lightbulb,
+    accent: "#6e4bb4",
   },
   {
     number: "03",
     title: "Ajak yang lain",
     description:
       "Komunitas tumbuh dari orang-orang yang mau saling mengenalkan, membantu, dan membuka ruang.",
+    icon: Users,
+    accent: "#1f7a6d",
   },
 ];
 
@@ -225,18 +239,21 @@ export default function KomunitasPage() {
                   Ikuti kabarnya
                 </a>
               </div>
-              <dl className="mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-[#d8def5] pt-6 sm:mt-10">
+              <dl className="mt-9 grid max-w-md grid-cols-3 gap-3 border-t border-[#d8def5] pt-6 sm:mt-10">
                 {[
                   { value: String(interestOptions.length), label: "Pilihan minat" },
                   { value: String(originOptions.length), label: "Kategori asal" },
                   { value: "0", label: "Biaya daftar" },
                 ].map((stat) => (
-                  <div key={stat.label}>
+                  <div
+                    key={stat.label}
+                    className="rounded-2xl border border-[#e5e2f5] bg-white/75 px-3 py-3 text-center"
+                  >
                     <dt className="sr-only">{stat.label}</dt>
                     <dd className="text-2xl font-black tracking-tight text-[#37215b] sm:text-3xl">
                       {stat.value}
                     </dd>
-                    <dd className="mt-1 text-[11px] font-semibold text-[#778084] sm:text-xs">
+                    <dd className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#778084] sm:text-[11px]">
                       {stat.label}
                     </dd>
                   </div>
@@ -344,7 +361,7 @@ export default function KomunitasPage() {
                 </h2>
               </div>
               <p className="max-w-sm text-sm leading-6 text-[#62677c]">
-                Enam pilihan ini sama persis dengan pilihan minat di formulir.
+                {interestOptions.length} pilihan ini sama persis dengan pilihan minat di formulir.
                 Pilih yang paling dekat denganmu — belum ahli juga tidak apa-apa.
               </p>
             </div>
@@ -425,6 +442,32 @@ export default function KomunitasPage() {
                   </div>
                 </article>
               ))}
+              <article className="group relative flex w-[82%] shrink-0 snap-center flex-col justify-center overflow-hidden rounded-3xl bg-[#39205f] p-6 text-white shadow-[0_8px_25px_rgba(61,42,113,.16)] transition hover:-translate-y-1.5 sm:w-auto sm:col-span-1 lg:col-span-2 lg:flex-row lg:items-center lg:justify-start lg:gap-10">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-[#d85da4]/25 blur-2xl"
+                />
+                <div className="relative lg:flex-1">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white/80">
+                    <Lightbulb className="h-3.5 w-3.5" />
+                    Minat lain
+                  </span>
+                  <h3 className="mt-3 text-lg font-black leading-snug sm:text-xl">
+                    Minatmu belum ada di daftar?
+                  </h3>
+                  <p className="mt-2 max-w-md text-sm leading-6 text-white/70">
+                    Tulis saja minatnya di formulir — kami carikan tempatnya, atau
+                    kita bangun bareng kalau memang belum ada.
+                  </p>
+                </div>
+                <a
+                  href="#gabung"
+                  className="relative mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#39205f] transition hover:gap-3 lg:mt-0 lg:shrink-0"
+                >
+                  Tulis minatmu
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </article>
             </div>
 
             {/* Hobi — sama dengan pilihan "Hobi" di formulir */}
@@ -527,11 +570,23 @@ export default function KomunitasPage() {
               {waysToJoin.map((way) => (
                 <article
                   key={way.number}
-                  className="group relative overflow-hidden rounded-3xl border border-[#e5e2f5] bg-[#faf9ff] p-6 transition hover:-translate-y-1 hover:border-[#a62f78]/30 hover:shadow-[0_16px_40px_rgba(61,42,113,.10)] sm:p-7"
+                  className="group relative overflow-hidden rounded-3xl border border-[#e5e2f5] border-t-4 bg-[#faf9ff] p-6 transition hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(61,42,113,.10)] sm:p-7"
+                  style={{ borderTopColor: way.accent }}
                 >
-                  <span className="text-4xl font-black tracking-tight text-[#e3dcf5] transition group-hover:text-[#a62f78]/25 sm:text-5xl">
-                    {way.number}
-                  </span>
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="text-4xl font-black tracking-tight text-[#e3dcf5] transition group-hover:text-[#a62f78]/25 sm:text-5xl">
+                      {way.number}
+                    </span>
+                    <span
+                      className="flex h-11 w-11 items-center justify-center rounded-2xl"
+                      style={{
+                        color: way.accent,
+                        backgroundColor: `${way.accent}14`,
+                      }}
+                    >
+                      <way.icon className="h-5 w-5" />
+                    </span>
+                  </div>
                   <h3 className="mt-4 text-lg font-black text-[#37215b]">
                     {way.title}
                   </h3>
