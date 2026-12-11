@@ -16,7 +16,8 @@
 - [x] Tambahkan pilihan wilayah Nempo Community pada formulir bersama: Bandung, Bogor, Tasikmalaya, Sumedang, Sukabumi, Cianjur; pilihan ikut ke pesan WhatsApp.
 - [x] Tambahkan jenjang karir Nempo Community setelah 6 bulan (Anggota → Anggota Aktif → Koordinator Divisi/Wilayah → Core Team) di halaman pendaftaran dan komunitas; nama jenjang dan aturannya buatan tim, masih bisa diubah pemilik.
 - [x] Tambahkan minat "Public Relation" pada pilihan minat komunitas: formulir, kartu halaman komunitas, dan pesan WhatsApp.
-- [ ] Buat halaman komunitas tampil lebih menarik (pemilik meminta, belum ditetapkan arahnya).
+- [x] Halaman komunitas dibuat lebih menarik (tahap pertama): slot kosong di baris terakhir kartu minat diisi kartu "Minatmu belum ada di daftar?", kartu "Cara Ikut" diberi ikon dan garis warna, angka di atas diganti kartu kecil, dan kartu jenjang karir diberi warna per jenjang dengan waktu di baris sendiri.
+- [ ] Tahap berikutnya halaman komunitas, menunggu persetujuan pemilik: mengisi ruang kosong besar di bagian "Datang dengan rasa ingin tahu", menghaluskan pergantian warna latar antar bagian, dan memperbaiki foto anggota yang terpotong di leher.
 - [x] Ganti nama Kalamuda Community menjadi Nempo Community pada beranda, komunitas, pendaftaran, label kegiatan, judul halaman, dan pesan WhatsApp; foto dan alamat akun tetap.
 - [x] Slider Paket Digital Usahamu terus otomatis setelah disentuh, digeser, difokuskan, atau dipilih titiknya; berulang dari Menu PDF ke Link Bio.
 - [x] Ubah kartu Paket Digital Usahamu menjadi etalase mini: gambar contoh utuh, harga di samping, tiga manfaat utama, dan tombol Pesan/Preview sejajar; tetap ringkas di HP.
