@@ -33,6 +33,47 @@ export const communityRules = [
   "Menjaga nama baik komunitas, menghargai karya orang lain, dan menjaga informasi pribadi anggota.",
 ] as const;
 
+/** Jenjang karir Nempo Community: naik setelah aktif minimal 6 bulan. */
+export type CareerLevel = {
+  /** Urutan jenjang, dimulai dari 1. */
+  step: number;
+  title: string;
+  /** Kapan jenjang ini biasanya dicapai. */
+  timing: string;
+  detail: string;
+};
+
+export const careerLevels: readonly CareerLevel[] = [
+  {
+    step: 1,
+    title: "Anggota",
+    timing: "Bulan 0–6",
+    detail: "Belajar, ikut kegiatan, dan menyelesaikan tugas tim. Sertifikat keaktifan diberikan setelah minimal 6 bulan.",
+  },
+  {
+    step: 2,
+    title: "Anggota Aktif",
+    timing: "Setelah 6 bulan",
+    detail: "Memimpin tugas kecil, mendampingi anggota baru, dan ikut membawa proyek bersama tim.",
+  },
+  {
+    step: 3,
+    title: "Koordinator Divisi atau Wilayah",
+    timing: "12 bulan ke atas",
+    detail: "Memimpin satu bidang sesuai minat, atau menggerakkan kegiatan komunitas di wilayahnya.",
+  },
+  {
+    step: 4,
+    title: "Core Team",
+    timing: "Anggota terpilih",
+    detail: "Menentukan program komunitas, menjadi mentor, dan berpeluang masuk tim kerja Nempo.id Creative Company.",
+  },
+] as const;
+
+/** Aturan kenaikan jenjang yang berlaku di semua tingkat. */
+export const careerNote =
+  "Kenaikan jenjang dinilai dari keaktifan, tanggung jawab, dan kerja sama tim—bukan hanya lamanya bergabung.";
+
 /** Wilayah komunitas yang dapat dipilih saat mendaftar. */
 export const regionOptions = ["Bandung", "Bogor", "Tasikmalaya", "Sumedang", "Sukabumi", "Cianjur"] as const;
 

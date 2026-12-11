@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applicationWaUrl, buildApplicationMessage, certificateMinimumActiveMonths, interestOptions, originOptions, originLabels, regionOptions } from "./community-recruitment";
+import { applicationWaUrl, buildApplicationMessage, careerLevels, careerNote, certificateMinimumActiveMonths, interestOptions, originOptions, originLabels, regionOptions } from "./community-recruitment";
 import { NEMPO_WA_URL } from "../lib/contact";
 
 const sample = {
@@ -17,6 +17,21 @@ const sample = {
 describe("formulir recruitment", () => {
   it("mensyaratkan minimal enam bulan aktif untuk sertifikat", () => {
     expect(certificateMinimumActiveMonths).toBe(6);
+  });
+
+  it("menyediakan jenjang karir yang dimulai setelah enam bulan", () => {
+    expect(careerLevels.map((level) => level.step)).toEqual([1, 2, 3, 4]);
+    expect(careerLevels[0]?.title).toBe("Anggota");
+    expect(careerLevels[1]?.timing).toBe(`Setelah ${certificateMinimumActiveMonths} bulan`);
+  });
+
+  it("setiap jenjang punya nama, waktu, dan penjelasan yang terisi", () => {
+    for (const level of careerLevels) {
+      expect(level.title.trim().length).toBeGreaterThan(0);
+      expect(level.timing.trim().length).toBeGreaterThan(0);
+      expect(level.detail.trim().length).toBeGreaterThan(0);
+    }
+    expect(careerNote).toContain("keaktifan");
   });
 
   it("memetakan kategori pendaftar SMK, Kuliah, dan Fresh graduate ke nilai arsip yang tetap kompatibel", () => {

@@ -14,6 +14,7 @@
 ## Current requests
 - [x] Lengkapi syarat Nempo Community untuk SMK, Kuliah, dan Fresh graduate; aturan kerja sama, tanggung jawab, komunikasi, etika, belajar, serta sertifikat setelah minimal 6 bulan aktif tampil di pendaftaran dan komunitas.
 - [x] Tambahkan pilihan wilayah Nempo Community pada formulir bersama: Bandung, Bogor, Tasikmalaya, Sumedang, Sukabumi, Cianjur; pilihan ikut ke pesan WhatsApp.
+- [x] Tambahkan jenjang karir Nempo Community setelah 6 bulan (Anggota → Anggota Aktif → Koordinator Divisi/Wilayah → Core Team) di halaman pendaftaran dan komunitas; nama jenjang dan aturannya buatan tim, masih bisa diubah pemilik.
 - [x] Ganti nama Kalamuda Community menjadi Nempo Community pada beranda, komunitas, pendaftaran, label kegiatan, judul halaman, dan pesan WhatsApp; foto dan alamat akun tetap.
 - [x] Slider Paket Digital Usahamu terus otomatis setelah disentuh, digeser, difokuskan, atau dipilih titiknya; berulang dari Menu PDF ke Link Bio.
 - [x] Ubah kartu Paket Digital Usahamu menjadi etalase mini: gambar contoh utuh, harga di samping, tiga manfaat utama, dan tombol Pesan/Preview sejajar; tetap ringkas di HP.
